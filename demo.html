@@ -11,8 +11,10 @@
   <meta property="og:description" content="Muestra interactiva del flujo de salón de RestIA: mesa, pedido, cocina y caja. Sin registro y sin instalar nada.">
   <meta property="og:image" content="https://restia.download/img/app-mesas.webp">
   <meta property="og:type" content="website">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/estilos.css?v=20261131">
+  <link rel="icon" href="/img/logo-restia-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
+  <link rel="stylesheet" href="/estilos.css?v=20261132">
   <script src="/demo.js?v=20261130" defer></script>
 </head>
 <body>
@@ -20,7 +22,7 @@
   <header class="barra" id="cerrar">
     <div class="contenedor">
       <a class="marca" href="/" aria-label="RestIA, inicio">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0891b2"/><path d="M10 23V9h6.2c3 0 5 1.8 5 4.4 0 2-1.1 3.4-2.9 4l3.4 5.6h-3.3l-3-5.2H13V23zm3-7.7h3c1.4 0 2.2-.7 2.2-1.9s-.8-1.9-2.2-1.9h-3z" fill="#fff"/></svg>
+        <img class="marca-logo" src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="34" height="34">
         RestIA
       </a>
       <nav class="menu" aria-label="Principal">
@@ -66,7 +68,7 @@
       <section class="demo" aria-label="Muestra interactiva del flujo de salón">
         <div class="demo-ventana">
           <aside class="demo-rail" aria-label="Módulos de la demo">
-            <span class="demo-rail-marca" aria-hidden="true">R</span>
+            <img class="demo-rail-marca" src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="34" height="34">
             <button type="button" class="demo-destino" data-vista="mesas" aria-current="page">
               <img src="/img/app-mesas.png" alt="Mesas" width="24" height="24" aria-hidden="true">
               Mesas
@@ -257,7 +259,7 @@
 
   <footer class="pie">
     <div class="contenedor">
-      <p><strong>RestIA</strong> · punto de venta para restaurantes y cafeterías.</p>
+      <p><span class="pie-marca"><img src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="22" height="22"> <strong>RestIA</strong> · punto de venta para restaurantes y cafeterías.</span></p>
       <nav aria-label="Pie">
         <a href="/">Inicio</a>
         <a href="/recorrido">Recorrido</a>
