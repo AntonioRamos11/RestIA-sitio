@@ -58,9 +58,11 @@ a:hover { text-decoration-thickness: 2px; }
   backdrop-filter: blur(10px);
 }
 .barra .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--texto); text-decoration: none; }
+.marca { display: flex; flex: none; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--texto); text-decoration: none; }
 .marca-logo { width: 34px; height: 34px; border-radius: 9px; flex: none; }
-.menu { display: flex; align-items: center; gap: 22px; }
+/* `nowrap`: la cabecera nunca encoge ni parte en dos renglones los botones.
+   Con las entradas actuales se pasa al menú "Menú" antes de desbordar. */
+.menu { display: flex; align-items: center; gap: 22px; flex: none; flex-wrap: nowrap; }
 .menu a { color: var(--tenue); text-decoration: none; font-weight: 600; font-size: 15px; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--texto); }
 .boton {
@@ -104,11 +106,18 @@ a:hover { text-decoration-thickness: 2px; }
   .menu a { font-size: 14px; }
   .menu .boton { padding: 9px 14px; font-size: 14px; }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .menu { display: none; }
   .boton-menu { display: inline-block; }
 }
-@media (min-width: 1081px) { .menu-movil:target { display: none; } }
+@media (min-width: 1181px) {
+  .menu-movil:target { display: none; }
+  /* El contenedor del sitio mide 1120 px: con las 8 entradas y los dos
+     botones, el menu necesita este tamano compacto para no desbordar. */
+  .menu { gap: 12px; }
+  .menu a { font-size: 14px; }
+  .menu .boton { padding: 8px 12px; font-size: 14px; }
+}
 
 /* ── Portada ────────────────────────────────────────────────────────── */
 .portada { padding: 72px 0 40px; }
@@ -943,7 +952,7 @@ body { overflow-wrap: break-word; }
 }
 .saltar:focus { top: 0; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .marca { min-height: 42px; }
   .boton-menu { display: inline-flex; align-items: center; min-height: 42px; padding: 10px 16px; }
   .menu-movil nav {
