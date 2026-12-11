@@ -58,9 +58,11 @@ a:hover { text-decoration-thickness: 2px; }
   backdrop-filter: blur(10px);
 }
 .barra .contenedor { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
-.marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--texto); text-decoration: none; }
-.marca svg { width: 30px; height: 30px; }
-.menu { display: flex; align-items: center; gap: 22px; }
+.marca { display: flex; flex: none; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; color: var(--texto); text-decoration: none; }
+.marca-logo { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+/* `nowrap`: la cabecera nunca encoge ni parte en dos renglones los botones.
+   Con las entradas actuales se pasa al menú "Menú" antes de desbordar. */
+.menu { display: flex; align-items: center; gap: 22px; flex: none; flex-wrap: nowrap; }
 .menu a { color: var(--tenue); text-decoration: none; font-weight: 600; font-size: 15px; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--texto); }
 .boton {
@@ -104,11 +106,18 @@ a:hover { text-decoration-thickness: 2px; }
   .menu a { font-size: 14px; }
   .menu .boton { padding: 9px 14px; font-size: 14px; }
 }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .menu { display: none; }
   .boton-menu { display: inline-block; }
 }
-@media (min-width: 1081px) { .menu-movil:target { display: none; } }
+@media (min-width: 1181px) {
+  .menu-movil:target { display: none; }
+  /* El contenedor del sitio mide 1120 px: con las 8 entradas y los dos
+     botones, el menu necesita este tamano compacto para no desbordar. */
+  .menu { gap: 12px; }
+  .menu a { font-size: 14px; }
+  .menu .boton { padding: 8px 12px; font-size: 14px; }
+}
 
 /* ── Portada ────────────────────────────────────────────────────────── */
 .portada { padding: 72px 0 40px; }
@@ -193,6 +202,7 @@ h3 { font-size: 20px; margin: 0 0 8px; }
 
 /* ── Documentación y preguntas ──────────────────────────────────────── */
 .pagina { padding: 48px 0 72px; }
+.marca-404 { margin-bottom: 28px; }
 .doc { display: grid; grid-template-columns: 250px 1fr; gap: 40px; align-items: start; }
 .indice {
   position: sticky; top: 84px; background: var(--superficie); border: 1px solid var(--borde);
@@ -246,6 +256,8 @@ footer .contenedor { display: flex; flex-wrap: wrap; gap: 18px 32px; justify-con
 footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 footer a { color: var(--tenue); text-decoration: none; }
 footer a:hover { color: var(--texto); }
+.pie-marca { display: inline; }
+.pie-marca img { width: 22px; height: 22px; border-radius: 6px; vertical-align: -5px; margin-right: 6px; }
 
 @media (max-width: 520px) {
   body { font-size: 16px; }
@@ -620,8 +632,7 @@ pre code { background: none; border: 0; padding: 0; }
   padding: 12px 6px; background: #1e293b; border-right: 1px solid #334155;
 }
 .demo-rail-marca {
-  display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px;
-  border-radius: 9px; background: #0891b2; color: #fff; font-weight: 800; font-size: 16px;
+  width: 34px; height: 34px; margin-bottom: 10px; border-radius: 9px; flex: none;
 }
 .demo-destino {
   position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -941,7 +952,7 @@ body { overflow-wrap: break-word; }
 }
 .saltar:focus { top: 0; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .marca { min-height: 42px; }
   .boton-menu { display: inline-flex; align-items: center; min-height: 42px; padding: 10px 16px; }
   .menu-movil nav {
