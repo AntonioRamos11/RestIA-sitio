@@ -570,6 +570,13 @@
   el.ok.addEventListener('click', confirmarCobro);
   el.dialog.addEventListener('cancel', () => { el.error.hidden = true; estado.cobroMesaId = null; });
   document.getElementById('demo-cobro-form').addEventListener('submit', (ev) => ev.preventDefault());
+  // Enter confirma el cobro: el diálogo no tiene formulario que enviar, y sin
+  // esto había que apartar la mano del teclado para pulsar Cobrar.
+  document.getElementById('demo-cobro-form').addEventListener('keydown', (ev) => {
+    if (ev.key !== 'Enter' || ev.target.closest('button')) return;
+    ev.preventDefault();
+    document.getElementById('demo-cobro-ok').click();
+  });
   el.recibido.addEventListener('input', () => {
     estado.recibidoTocado = true;
     pintarCobro();
