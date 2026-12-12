@@ -90,11 +90,12 @@
           <a href="#pantallas">15. Pantallas públicas</a>
           <a href="#respaldos">16. Respaldos y restauración</a>
           <a href="#licencia">17. Licencia</a>
-          <a href="#equipo">18. Equipo y permisos</a>
-          <a href="#soporte">19. Soporte</a>
-          <a href="#problemas">20. Solución de problemas</a>
-          <a href="#novedades">21. Novedades</a>
-          <a href="#glosario">22. Glosario</a>
+          <a href="#cambio-equipo">18. Cambiar de tablet o de firma</a>
+          <a href="#equipo">19. Equipo y permisos</a>
+          <a href="#soporte">20. Soporte</a>
+          <a href="#problemas">21. Solución de problemas</a>
+          <a href="#novedades">22. Novedades</a>
+          <a href="#glosario">23. Glosario</a>
         </nav>
 
         <article class="articulo">
@@ -546,6 +547,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
             <div class="aviso ojo">
               <strong>El respaldo vive en el mismo equipo</strong>
               <p>Un respaldo en el mismo disco no protege de un robo, un incendio o un disco dañado. Copia la carpeta de respaldos a un disco externo o a la nube de vez en cuando, y llévate una copia fuera del local.</p>
+              <p>¿Vas a cambiar de tablet o a desinstalar la app? Sigue la sección <a href="#cambio-equipo">18. Cambiar de tablet o de firma</a>.</p>
             </div>
           </section>
 
@@ -580,8 +582,83 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
             </div>
           </section>
 
+          <section class="doc-seccion" data-doc-seccion id="cambio-equipo">
+            <h2>18. Cambiar de tablet o de firma <a class="volver" href="#indice">Índice ↑</a></h2>
+            <p>Hay dos cambios que se parecen pero no son iguales. En los dos se exporta el respaldo en el equipo viejo y se restaura en el que va a quedar trabajando; la diferencia es si la licencia se transfiere o se reinstala sola.</p>
+            <ul>
+              <li><strong>Tablet nueva (equipo distinto):</strong> otro HWID. El proveedor libera la licencia del equipo anterior y la liga al nuevo.</li>
+              <li><strong>Mismo equipo, otra firma (versión de prueba → clientes):</strong> el HWID es el mismo. No se transfiere nada; la licencia se reinstala al conectar.</li>
+            </ul>
+
+            <div class="aviso ojo">
+              <strong>Primero saca el respaldo, siempre</strong>
+              <p>Al desinstalar RestIA se borran la base <em>y la carpeta de respaldos que vive dentro de la app</em>. Si no lo exportaste antes, no hay nada que restaurar. La app muestra este aviso en Configuración → Estado del sistema → Respaldos, junto al botón <strong>Respaldar y compartir</strong>.</p>
+            </div>
+
+            <h3>Cómo sacar el respaldo sin computadora</h3>
+            <ol>
+              <li>Cierra la caja y espera a que no haya operaciones pendientes.</li>
+              <li>Configuración → Estado del sistema → Respaldos.</li>
+              <li><strong>Respaldar y compartir</strong> y mándalo a tu Drive, a tu correo o a tu propio WhatsApp.</li>
+              <li>Confirma que el archivo llegó antes de desinstalar o de apagar la tablet vieja.</li>
+            </ol>
+            <p>No sirve copiar el archivo <code>.db</code> a mano “para ver si jala”: el respaldo que la app exporta es el que trae el formato y la verificación correctos.</p>
+
+            <h3>Caso A: pasar a una tablet nueva</h3>
+            <ol>
+              <li>En la tablet vieja: cierra la caja y usa <strong>Respaldar y compartir</strong>.</li>
+              <li><strong>Apaga la tablet vieja.</strong> No la dejes encendida “por si acaso”: dos equipos con la misma caja duplican pedidos, folios e inventario.</li>
+              <li>En la tablet nueva: instala RestIA, ábrela y crea el Dueño si te lo pide (la base está vacía).</li>
+              <li>Configuración → Estado del sistema → Respaldos → <strong>Restaurar desde archivo</strong> y elige el respaldo.</li>
+              <li>El proveedor hace <strong>Cambiar de tablet</strong> en la consola (pide el código de 6 dígitos) y te entrega el <strong>Token nuevo de tablet</strong> (QR).</li>
+              <li>Verifica que pedidos y caja del día coincidan y que la tablet aparezca en línea.</li>
+            </ol>
+
+            <h3>Caso B: mismo equipo, cambiar de la versión de prueba a clientes</h3>
+            <p>Android no instala encima un APK firmado distinto, así que hay que desinstalar. La buena noticia: el HWID del equipo (que es lo que liga la licencia) <strong>no cambia</strong> al reinstalar, así que no hay transferencia ni token nuevo.</p>
+            <ol>
+              <li><strong>Exporta el respaldo</strong> con <strong>Respaldar y compartir</strong> (pasos de arriba).</li>
+              <li>Descarga el APK de clientes en la misma tablet y déjalo en Descargas.</li>
+              <li>Ajustes de Android → Apps → RestIA → <strong>Desinstalar</strong>. Es obligatorio: las dos versiones están firmadas con llaves distintas.</li>
+              <li>Instala el APK descargado (acepta “instalar apps desconocidas” para el navegador si lo pide).</li>
+              <li>Abre la app, crea el Dueño temporal y entra a Estado del sistema → Respaldos → <strong>Restaurar desde archivo</strong>.</li>
+              <li>Deja que abra el puente. La licencia se reinstala sola porque el HWID es el mismo.</li>
+            </ol>
+            <p>Entre restaurar y recibir la licencia la app puede verse bloqueada unos minutos. Es normal: por seguridad, la restauración descarta la licencia que venía en el respaldo y espera la del puente. Si sigue bloqueada, renueva la licencia en la consola; no uses <strong>Cambiar de tablet</strong>, porque es el mismo equipo.</p>
+
+            <h3>Qué se conserva y qué no</h3>
+            <table>
+              <thead><tr><th>Dato</th><th>Mismo equipo</th><th>Tablet nueva</th></tr></thead>
+              <tbody>
+                <tr><td>Pedidos, caja, clientes, inventario</td><td>Vuelven con el respaldo</td><td>Vuelven con el respaldo</td></tr>
+                <tr><td>Respaldos guardados dentro de la app</td><td>Se borran al desinstalar: expórtalos</td><td>Se quedan en el equipo viejo</td></tr>
+                <tr><td>HWID (identificador del equipo)</td><td>El mismo</td><td>Otro</td></tr>
+                <tr><td>Licencia</td><td>Se reinstala sola</td><td>La transfiere el proveedor</td></tr>
+                <tr><td>Token del bot y de WhatsApp</td><td>Se descifra igual (misma llave del HWID)</td><td>Hay que ingresarlo de nuevo</td></tr>
+                <tr><td>Sesión de WhatsApp</td><td>Vive en el servidor, no en la tablet</td><td>Igual: no se mueve</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Lo que no se debe hacer</h3>
+            <ul>
+              <li><strong>Dos tablets encendidas</strong> con el mismo local: se duplican caja, folios e inventario. La idempotencia protege la nube, no dos bases locales.</li>
+              <li><strong>Desinstalar sin exportar</strong>: se pierde todo lo que no esté fuera del equipo.</li>
+              <li><strong>Copiar el .db a mano</strong> o restaurar un archivo que no salió de la app.</li>
+              <li><strong>Restaurar un respaldo viejo</strong> con la caja abierta o con operaciones pendientes.</li>
+              <li><strong>Pegar el HWID anterior</strong> en “Vincular equipo” después de un cambio: deja que la tablet se ligue sola al puente.</li>
+              <li><strong>Compartir el respaldo</strong> con alguien ajeno al negocio: trae datos de clientes y secretos cifrados.</li>
+            </ul>
+
+            <h3>Si algo sale mal</h3>
+            <ul>
+              <li><strong>“Clave de licencia no coincide con el hardware actual”:</strong> la consola tiene ligada la tablet al HWID anterior. Pide <strong>Cambiar de tablet</strong> (no “Vincular equipo”) y vuelve a conectar.</li>
+              <li><strong>La app dice que no hay licencia después de restaurar:</strong> es el paso normal; espera a que abra el puente. Si el local no tiene licencia vigente, el proveedor la renueva y llega al conectar.</li>
+              <li><strong>La caja no cuadra con lo que había:</strong> revisa que no haya quedado otra tablet encendida y que el respaldo sea el del último cierre.</li>
+              <li><strong>El respaldo no aparece en la tablet nueva:</strong> descárgalo otra vez desde Drive, correo o WhatsApp a la carpeta de Descargas y vuelve a elegirlo.</li>
+            </ul>
+          </section>
           <section class="doc-seccion" data-doc-seccion id="equipo">
-            <h2>18. Equipo y permisos <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>19. Equipo y permisos <a class="volver" href="#indice">Índice ↑</a></h2>
             <p>Cada persona entra con su propio PIN. No se comparten usuarios: si alguien sale del restaurante, se desactiva su acceso y la bitácora sigue diciendo quién hizo qué.</p>
             <table class="tabla-datos">
               <caption>Permisos típicos por puesto; se ajustan en Roles y permisos.</caption>
@@ -602,7 +679,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
           </section>
 
           <section class="doc-seccion" data-doc-seccion id="soporte">
-            <h2>19. Soporte <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>20. Soporte <a class="volver" href="#indice">Índice ↑</a></h2>
             <p>Escríbenos a <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>. Para resolver rápido, manda:</p>
             <ul>
               <li>El <strong>código de equipo</strong> que aparece en la pantalla de licencia.</li>
@@ -618,7 +695,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
           </section>
 
           <section class="doc-seccion" data-doc-seccion id="problemas">
-            <h2>20. Solución de problemas <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>21. Solución de problemas <a class="volver" href="#indice">Índice ↑</a></h2>
             <table class="tabla-datos">
               <caption>Los casos más comunes y qué hacer primero.</caption>
               <thead><tr><th>Lo que ves</th><th>Qué suele ser</th><th>Qué hacer</th></tr></thead>
@@ -639,7 +716,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
           </section>
 
           <section class="doc-seccion" data-doc-seccion id="novedades">
-            <h2>21. Novedades <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>22. Novedades <a class="volver" href="#indice">Índice ↑</a></h2>
             <p>Lo más reciente que cambió en la app, tomado del historial de versiones.</p>
             <ul class="novedades">
               <li class="novedad">
@@ -683,7 +760,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
           </section>
 
           <section class="doc-seccion" data-doc-seccion id="glosario">
-            <h2>22. Glosario <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>23. Glosario <a class="volver" href="#indice">Índice ↑</a></h2>
             <dl class="glosario">
               <dt>Comanda</dt><dd>El pedido que va a cocina, sin precios, con platillos, extras y notas.</dd>
               <dt>KDS</dt><dd>La pantalla de cocina: comandas, tiempos y estados de cada platillo.</dd>
