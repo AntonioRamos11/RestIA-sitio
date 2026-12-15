@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Videos · RestIA — el punto de venta en video, en vertical</title>
+  <meta name="description" content="Videos cortos y verticales de RestIA en acción: tomar un pedido, cobrar, la cocina y el bot de WhatsApp. Grabados con la app real, en el teléfono.">
+  <meta name="theme-color" content="#0b1120">
+  <meta property="og:title" content="Videos de RestIA">
+  <meta property="og:description" content="El punto de venta en videos cortos verticales: pedido, cobro, cocina y WhatsApp.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="/img/logo-restia-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
+  <link rel="stylesheet" href="/estilos.css?v=20261134">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra" id="cerrar">
+    <div class="contenedor">
+      <a class="marca" href="/" aria-label="RestIA, inicio">
+        <img class="marca-logo" src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="34" height="34">
+        RestIA
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="/#funciones">Funciones</a>
+        <a href="/recorrido">Recorrido</a>
+        <a href="/demo">Demo</a>
+        <a href="/videos" aria-current="page">Videos</a>
+        <a href="/documentacion">Documentación</a>
+        <a href="https://app.restia.download/instalar">Instalar</a>
+        <a href="https://app.restia.download/portal/" class="boton secundario">Entrar al portal</a>
+        <a href="/#contacto" class="boton principal">Pide una demostración</a>
+      </nav>
+      <a class="boton-menu" href="#menu" aria-label="Abrir menú" aria-controls="menu">Menú</a>
+      <div class="menu-movil" id="menu">
+        <a class="velo" href="#cerrar" aria-label="Cerrar menú" tabindex="-1"></a>
+        <nav aria-label="Principal (teléfono)">
+          <a class="cerrar" href="#cerrar" aria-label="Cerrar menú">Cerrar ✕</a>
+          <a href="/">Inicio</a>
+          <a href="/recorrido">Recorrido</a>
+          <a href="/demo">Demo interactiva</a>
+          <a href="/videos">Videos</a>
+          <a href="/documentacion">Documentación</a>
+          <a href="https://app.restia.download/instalar">Instalar RestIA</a>
+          <a href="/preguntas">Preguntas frecuentes</a>
+          <a href="https://app.restia.download/portal/">Entrar al portal</a>
+          <a href="/#contacto">Pide una demostración</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina" id="contenido">
+    <div class="contenedor">
+      <h1>RestIA en video</h1>
+      <p class="subtitulo">Videos cortos y verticales, grabados con la app real en el teléfono: así se ve el servicio en tu restaurante. Sin registro y sin descargar nada.</p>
+
+      <!--
+        Para publicar una grabación:
+        1. Sube el archivo vertical (9:16, de preferencia menos de 30 MB) a
+           /img/videos/<nombre-corto>.mp4 en este mismo sitio.
+        2. En la tarjeta correspondiente, reemplaza el <figure> por:
+             <figure class="video-marco">
+               <video controls preload="none" poster="/img/<poster>.webp" playsinline>
+                 <source src="/img/videos/<nombre-corto>.mp4" type="video/mp4">
+               </video>
+             </figure>
+        3. Quita la etiqueta «En grabación» y actualiza el pie de la tarjeta.
+      -->
+      <div class="videos-rejilla">
+        <figure class="video-tarjeta">
+          <div class="video-marco">
+            <img src="/img/app-mesas.webp" alt="Pantalla de mesas de RestIA" loading="lazy">
+            <span class="video-estado">En grabación</span>
+          </div>
+          <figcaption>
+            <strong>Tomar un pedido en 30 segundos</strong>
+            <p>Mesa, platillos, modificadores y a cocina sin teclear la cuenta.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="video-tarjeta">
+          <div class="video-marco">
+            <img src="/img/app-caja.png" alt="Pantalla de caja de RestIA" loading="lazy">
+            <span class="video-estado">En grabación</span>
+          </div>
+          <figcaption>
+            <strong>Cobrar y cortar caja</strong>
+            <p>El cobro, la propina y el arqueo del turno, paso a paso.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="video-tarjeta">
+          <div class="video-marco">
+            <img src="/img/app-cocina.webp" alt="Pantalla de cocina de RestIA" loading="lazy">
+            <span class="video-estado">En grabación</span>
+          </div>
+          <figcaption>
+            <strong>La comanda en la pantalla de cocina</strong>
+            <p>El pedido entra solo, se marca listo y avisa al cliente por WhatsApp.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="video-tarjeta">
+          <div class="video-marco">
+            <img src="/img/cel-comanda.webp" alt="Pedido de WhatsApp en RestIA" loading="lazy">
+            <span class="video-estado">En grabación</span>
+          </div>
+          <figcaption>
+            <strong>El bot de WhatsApp contesta solo</strong>
+            <p>El cliente pide por chat, el bot cobra el tiempo estimado y la comanda llega a cocina.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <span class="pie-marca"><img src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="22" height="22"> © 2026 RestIA · Punto de venta para restaurantes</span>
+      <nav aria-label="Pie de página">
+        <a href="/">Inicio</a>
+        <a href="/recorrido">Recorrido</a>
+        <a href="/demo">Demo</a>
+        <a href="/videos">Videos</a>
+        <a href="/documentacion">Documentación</a>
+        <a href="https://app.restia.download/instalar">Instalar</a>
+        <a href="https://app.restia.download/portal/">Portal del dueño</a>
+        <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

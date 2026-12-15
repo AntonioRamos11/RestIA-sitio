@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Guía técnica interna · RestIA (solo proveedor)</title>
+  <meta name="theme-color" content="#0b1120">
+  <link rel="icon" href="/img/logo-restia-32.png" sizes="32x32" type="image/png">
+  <link rel="stylesheet" href="/estilos.css?v=20261134">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <main class="pagina" id="contenido">
+    <div class="contenedor">
+      <h1>Guía técnica interna</h1>
+      <p class="subtitulo">Uso exclusivo del proveedor. Esta página no se enlaza desde ninguna página pública y lleva <code>noindex</code>: solo se llega tecleando la dirección. Sin secretos: ningún token, llave ni contraseña vive aquí.</p>
+
+      <h2>Componentes y dónde vive cada cosa</h2>
+      <div class="preguntas">
+        <details>
+          <summary>Las tres piezas</summary>
+          <div><p><strong>Tablet servidor (embebido):</strong> Dart/shelf + SQLite dentro del APK (<code>servidor_embebido/</code>), puerto 8080. Es el producto principal: opera el restaurante sin internet.<br>
+          <strong>PC servidor:</strong> Python/FastAPI + PostgreSQL (<code>backend.py</code>, <code>backend/</code>, <code>routers/</code>), puerto 8000. Multi-tenant: empresa/sucursal salen del JWT.<br>
+          <strong>Nube del proveedor:</strong> Docker Compose (<code>deploy/nube-bot/</code>) con el bot de WhatsApp (backend), WAHA, la consola del proveedor en el 8400, este sitio y el túnel Cloudflare. La tablet abre un WebSocket saliente al puente con su token propio; no hay conexión entrante a la tablet.</p></div>
+        </details>
+        <details>
+          <summary>Cliente único Flutter</summary>
+          <div><p>El mismo APK corre en PC y tablets, con SQLite local, caché, outbox y reconexión WebSocket (offline-first). No se duplican pantallas por plataforma. La variante embebida se compila con <code>RESTIA_MODO=embebido</code> (<code>scripts/compilar_apk_embebido.sh release</code>) y se publica al canal <code>clientes.json</code> con <code>scripts/publicar_actualizacion_apk.sh</code>, siempre con el keystore de producción.</p></div>
+        </details>
+        <details>
+          <summary>Bot de WhatsApp</summary>
+          <div><p>El bot corre en la nube y le pregunta todo a la tablet por el puente (carta, modificadores, complementos, tiempos estimados y alta de la comanda). Un número, una sesión dueña: si el mismo número aparece en dos sesiones WAHA, manda la del local del bot. Los tiempos estimados se calculan en la tablet con su historial y cola real; la nube muestra, promete y vigila retrasos.</p></div>
+        </details>
+        <details>
+          <summary>Errores → Slack</summary>
+          <div><p>Todo fallo (app, servidor embebido, backend) se anuncia en Slack al momento y queda en la bandeja <code>fallos_reportados</code>: la del restaurante en su app y la global en la consola del proveedor (sección <strong>Errores</strong>). El 500 del backend también se aparta ahí automáticamente.</p></div>
+        </details>
+        <details>
+          <summary>Licencias y HWID</summary>
+          <div><p>El proveedor firma <code>hwid:fecha</code> (arrendamiento corto, normalmente 30 días); la tablet verifica localmente y renueva al reconectar. Un HWID no puede quedar ligado a dos licencias vigentes: los cambios van por <strong>Cambiar de tablet</strong> con TOTP, y ligar equipo a mano ahora también exige TOTP. Si la app dice «Clave de licencia no coincide con el hardware actual», se compara el HWID completo y se transfiere desde la consola — nunca se pega el HWID anterior después.</p></div>
+        </details>
+      </div>
+
+      <h2>Operación</h2>
+      <div class="preguntas">
+        <details>
+          <summary>Verificación antes de cerrar un cambio</summary>
+          <div><p>Python siempre por <code>scripts/gate_local.sh</code> (PostgreSQL efímero + migraciones; nunca la BD viva): bucle corto con <code>scripts/que_probar.py</code> y suite completa con <code>--cobertura</code> antes de cerrar. Servidor embebido: <code>cd servidor_embebido && dart test</code>. Flutter: <code>dart format</code> + <code>flutter analyze</code>. El hook <code>.githooks/pre-commit</code> corre todo eso sobre lo staged.</p></div>
+        </details>
+        <details>
+          <summary>Despliegue de la nube</summary>
+          <div><p>En el servidor, <code>~/restia/deploy/nube-bot</code>: construir la imagen (<code>docker build --network host -t restia-bot-backend:latest -f ../../Dockerfile ../..</code>) y recrear solo <code>backend</code> y <code>consola</code> con <code>env -u COMPOSE_FILE docker compose -f docker-compose.yml up -d --no-build --no-deps backend consola</code>. Nunca <code>--remove-orphans</code> a ciegas (borraría los WAHA por restaurante). Se conservan <code>.env</code>, volúmenes y sesiones WAHA. El entrypoint aplica migraciones Alembic antes de uvicorn.</p></div>
+        </details>
+        <details>
+          <summary>Actualizar la tablet sin perder datos</summary>
+          <div><p>Por ADB, con la firma de producción verificada: <code>adb install -r</code> (nunca desinstalar: se pierde la SQLite local). El canal de clientes (<code>restia.download/releases/clientes.json</code>) ya trae la última versión firmada; las tablets se actualizan desde la tarjeta de la app.</p></div>
+        </details>
+        <details>
+          <summary>Subir una base demo a una tablet</summary>
+          <div><p><code>./scripts/subir_base_a_tablet.sh &lt;base&gt;.db</code> por USB: si la tablet ya tiene usuarios pide el PIN del Dueño actual; la tablet guarda copia de lo anterior y reinicia con la nueva. Los secretos cifrados con la base anterior (token del puente) se vuelven a capturar en Ajustes, y la base demo puede venir sin empleados (se crea el Dueño al primer arranque).</p></div>
+        </details>
+      </div>
+
+      <p class="subtitulo" style="margin-top:32px">Relacionado (público): <a href="/documentacion">Documentación</a> · <a href="/preguntas">Preguntas frecuentes</a></p>
+    </div>
+  </main>
+</body>
+</html>
