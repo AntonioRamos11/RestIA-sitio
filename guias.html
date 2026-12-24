@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guías y tutoriales · RestIA</title>
+  <meta name="description" content="Guías paso a paso para poner tu restaurante a funcionar con RestIA: instalación, carta, primer servicio, costos, WhatsApp, tienda en línea, cliente frecuente, reseñas y respaldos. Marca tu avance.">
+  <link rel="canonical" href="https://restia.download/guias">
+  <meta name="theme-color" content="#0b1120">
+  <meta property="og:title" content="Guías y tutoriales de RestIA">
+  <meta property="og:description" content="La ruta para poner tu restaurante a funcionar, de la instalación al cliente que regresa.">
+  <meta property="og:image" content="https://restia.download/img/app-comanda.webp">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="/img/logo-restia-32.png" sizes="32x32" type="image/png">
+  <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
+  <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
+  <link rel="stylesheet" href="/estilos.css?v=20261224">
+</head>
+<body>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
+  <header class="barra" id="cerrar">
+    <div class="contenedor">
+      <a class="marca" href="/" aria-label="RestIA, inicio">
+        <img class="marca-logo" src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="34" height="34">
+        RestIA
+      </a>
+      <nav class="menu" aria-label="Principal">
+        <a href="/#la-app">La app</a>
+        <a href="/#panel">Administración</a>
+        <a href="/#funciones">Funciones</a>
+        <a href="/recorrido">Recorrido</a>
+        <a href="/demo">Demo</a>
+        <a href="/guias" aria-current="page">Guías</a>
+        <a href="/documentacion">Documentación</a>
+        <a href="https://app.restia.download/instalar">Instalar</a>
+        <a class="boton secundario" href="https://app.restia.download/portal/">Entrar al portal</a>
+        <a class="boton principal" href="/#contacto">Pide una demostración</a>
+      </nav>
+      <a class="boton-menu" href="#menu" aria-label="Abrir menú" aria-controls="menu">Menú</a>
+      <div class="menu-movil" id="menu">
+        <a class="velo" href="#cerrar" aria-label="Cerrar menú" tabindex="-1"></a>
+        <nav aria-label="Principal (teléfono)">
+          <a class="cerrar" href="#cerrar" aria-label="Cerrar menú">Cerrar ✕</a>
+          <a href="/">Inicio</a>
+          <a href="/#la-app">La app</a>
+          <a href="/#panel">Panel de administración</a>
+          <a href="/recorrido">Recorrido</a>
+          <a href="/demo">Demo interactiva</a>
+          <a href="/guias">Guías</a>
+          <a href="/documentacion">Documentación</a>
+          <a href="https://app.restia.download/instalar">Instalar RestIA</a>
+          <a href="/preguntas">Preguntas frecuentes</a>
+          <a href="https://app.restia.download/portal/">Entrar al portal</a>
+          <a href="/#contacto">Pide una demostración</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main class="pagina" id="contenido">
+    <div class="contenedor">
+      <p class="migaja"><a href="/">Inicio</a> <span aria-hidden="true">/</span> Guías y tutoriales</p>
+      <header class="doc-encabezado">
+        <h1>Guías y tutoriales</h1>
+        <p class="subtitulo">La ruta para poner tu restaurante a funcionar con RestIA, de la instalación al cliente que regresa. Ve en orden o salta a lo que necesites: cada tutorial dice dónde está cada cosa en la app y enlaza a su capítulo del <a href="/documentacion">manual</a>.</p>
+        <p class="doc-meta">Marca cada tutorial como <strong>listo</strong> y la página recuerda tu avance en este navegador (no se manda a ningún lado). Última revisión: diciembre de 2026, versión 1.0.57.</p>
+      </header>
+
+      <section class="guias-avance" aria-labelledby="titulo-avance">
+        <div class="guias-avance-texto">
+          <h2 id="titulo-avance">Tu avance</h2>
+          <p id="guias-resumen" role="status" aria-live="polite">0 de 0 tutoriales listos</p>
+        </div>
+        <div class="guias-barra" aria-hidden="true"><span id="guias-relleno"></span></div>
+        <div class="guias-avance-acciones">
+          <a class="boton principal" id="guias-siguiente" href="#etapa-1">Seguir donde me quedé</a>
+          <button type="button" class="boton secundario" id="guias-reiniciar">Empezar de cero</button>
+        </div>
+      </section>
+
+      <nav class="guias-etapas" aria-label="Etapas">
+        <a href="#etapa-1">1. Instalar</a>
+        <a href="#etapa-2">2. Carta y salón</a>
+        <a href="#etapa-3">3. Primer servicio</a>
+        <a href="#etapa-4">4. Costos</a>
+        <a href="#etapa-5">5. Vender por internet</a>
+        <a href="#etapa-6">6. Que regresen</a>
+        <a href="#etapa-7">7. Dirigir y cuidar</a>
+      </nav>
+
+      <!-- ── Etapa 1 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-1" data-etapa>
+        <h2>1. Instalar y conectar <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">El primer día, unos 30 minutos. Al terminar tienes el servidor encendido, la licencia activa y todos los equipos conectados.</p>
+
+        <details class="guia" data-guia="instalar-servidor">
+          <summary><span class="guia-titulo">Instalar el equipo servidor</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>Elige el servidor: una <strong>computadora con Windows</strong> o, si no tienes, una <strong>tablet Android 7.0 o más reciente</strong> (mejor de 10 pulgadas).</li>
+            <li>Descarga la app desde <a href="https://app.restia.download/instalar">Instalar RestIA</a> e instálala.</li>
+            <li>Ábrela y elige el modo <strong>Servidor</strong>. El asistente te pide los datos del negocio, el acceso del dueño (con PIN), el giro, las mesas y la impresora si tienes.</li>
+            <li>Déjalo conectado a la corriente y a la red del local: los demás equipos dependen de él.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#primeros-pasos">Primeros pasos</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="licencia">
+          <summary><span class="guia-titulo">Activar la licencia</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>En la app abre <strong>Configuración → Licencia</strong>: ahí ves el código del equipo y cuándo vence.</li>
+            <li>Mándanos ese código (o pide que lo liguemos desde la consola). La licencia se instala sola en cuanto la tablet se conecta a internet.</li>
+            <li>Si algún día la app dice “Clave de licencia no coincide con el hardware actual”, no reinstales: escríbenos y lo resolvemos con <strong>Cambiar de tablet</strong>.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#licencia">Licencia</a> y <a href="/documentacion#cambio-equipo">Cambiar de tablet</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="conectar-equipos">
+          <summary><span class="guia-titulo">Conectar meseros, cocina y caja</span><span class="guia-tiempo">5 min por equipo</span></summary>
+          <ol>
+            <li>Instala la misma app en cada tablet o teléfono Android.</li>
+            <li>Pulsa <strong>Indicar IP del servidor</strong> y escribe la dirección que muestra el servidor (por ejemplo <code>192.168.1.50</code>).</li>
+            <li>Entra con el PIN de cada empleado: cada quien ve solo lo que su rol permite.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#primeros-pasos">Conectar otro equipo</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <!-- ── Etapa 2 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-2" data-etapa>
+        <h2>2. Tu carta y tu salón <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">Lo que vendes, dónde lo vendes y quién lo vende.</p>
+
+        <details class="guia" data-guia="carta">
+          <summary><span class="guia-titulo">Cargar categorías y platillos</span><span class="guia-tiempo">30–60 min</span></summary>
+          <ol>
+            <li>Abre <strong>Catálogo</strong> y crea tus categorías (Bebidas, Desayunos, Postres…). Ordénalas arrastrando: la toma de pedidos usa ese orden.</li>
+            <li>Agrega cada platillo con su <strong>precio con IVA</strong> (el que paga el cliente), su categoría y, si quieres, foto y descripción.</li>
+            <li>Si algo se acaba, márcalo como no disponible: desaparece de la venta sin borrarlo.</li>
+            <li>¿Prefieres la computadora? La pestaña <strong>Carta</strong> del portal del dueño hace lo mismo y llega sola a las tablets.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#carta">Carta, recetas y extras</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="extras">
+          <summary><span class="guia-titulo">Tamaños, leches y extras</span><span class="guia-tiempo">15 min</span></summary>
+          <ol>
+            <li>En <strong>Catálogo</strong> crea grupos de modificadores: “Tamaño” (elige uno), “Leche” (elige uno), “Toppings” (varios, con precio).</li>
+            <li>Un mismo grupo se puede usar en varias bebidas: lo editas una vez y cambia en todas.</li>
+            <li>Los extras pueden pedirse por cantidad (“2× crema”, hasta 9) y descontar su insumo del inventario.</li>
+            <li>Configura las <strong>notas rápidas</strong> (“sin hielo”, “para llevar”) en <strong>Configuración → Sistema</strong>: se ponen con un toque.</li>
+          </ol>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="mesas">
+          <summary><span class="guia-titulo">Dibujar tus mesas</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>Abre <strong>Configuración → Mesas</strong> y crea las mesas con su número y capacidad.</li>
+            <li>En la pantalla <strong>Mesas</strong> verás cada una libre (verde) u ocupada (rojo) con su total.</li>
+            <li>¿Cafetería o para llevar? No necesitas mesas: el modo mostrador cobra al tomar el pedido (etapa 3).</li>
+          </ol>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="equipo">
+          <summary><span class="guia-titulo">Dar de alta a tu equipo y sus permisos</span><span class="guia-tiempo">15 min</span></summary>
+          <ol>
+            <li>En <strong>Empleados</strong> agrega a cada persona con su rol (Mesero, Cajero, Cocinero, Gerente…) y su PIN.</li>
+            <li>En <strong>Roles y permisos</strong> ajusta qué puede hacer cada rol: cobrar, aplicar descuentos, cancelar, ver reportes, ajustar saldos de fidelidad…</li>
+            <li>Si usarás el <strong>Reloj Checador</strong>, cada empleado marca entrada y salida con su PIN.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#equipo">Equipo y permisos</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <!-- ── Etapa 3 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-3" data-etapa>
+        <h2>3. Tu primer servicio <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">Del pedido al corte de caja. Haz un ensayo con un pedido de prueba antes de abrir.</p>
+
+        <details class="guia" data-guia="impresora">
+          <summary><span class="guia-titulo">Impresora y ticket a tu gusto</span><span class="guia-tiempo">15 min</span></summary>
+          <ol>
+            <li>Conecta la impresora térmica (USB, serie o red) y agrégala en <strong>Configuración → Impresoras</strong>. Marca si abre el cajón de dinero.</li>
+            <li>En <strong>Configuración → Sistema → Ticket</strong> sube tu logo (se convierte solo a blanco y negro), escribe tus frases del pie y elige qué sale: dirección, RFC, extras, notas, forma de pago, saldo de cliente frecuente…</li>
+            <li>Decide si el ticket sale solo al cobrar (mostrador y mesas por separado) y cuántas copias.</li>
+            <li>Imprime un ticket de prueba. La comanda de cocina sale sin logo.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#impresoras">Impresoras y tickets</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="pedido">
+          <summary><span class="guia-titulo">Tomar un pedido</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>En <strong>Mesas</strong> toca una mesa libre (o elige para llevar / a domicilio).</li>
+            <li>Agrega platillos por categoría, con sus extras y notas.</li>
+            <li>Envía a cocina: la comanda aparece al instante en la pantalla de <strong>Cocina</strong> y, si la configuraste, se imprime.</li>
+          </ol>
+          <p class="guia-mas">Pruébalo sin instalar nada en la <a href="/demo">demo interactiva</a>. Más detalle: <a href="/documentacion#pedidos">Mesas y pedidos</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="cocina">
+          <summary><span class="guia-titulo">Cocina y tiempos</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>En la tablet de cocina abre <strong>Cocina</strong>: cada comanda con su hora, extras y notas, en el orden de grupos que configuraste.</li>
+            <li>Marca <strong>Listo</strong> cuando salga: el mesero se entera y, si el pedido vino por WhatsApp o el cliente pidió aviso, le llega un mensaje.</li>
+            <li>Con el historial, la app calcula cuánto tarda cada platillo y avisa si un pedido va retrasado.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#cocina">Cocina y tiempos</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="abrir-caja">
+          <summary><span class="guia-titulo">Abrir la caja del turno</span><span class="guia-tiempo">2 min</span></summary>
+          <ol>
+            <li>Entra con un usuario con permiso de caja y abre <strong>Caja</strong>.</li>
+            <li>Pulsa <strong>Abrir caja</strong> y escribe el efectivo inicial. Solo puede haber una caja abierta.</li>
+          </ol>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="cobrar">
+          <summary><span class="guia-titulo">Cobrar: propina, pagos mixtos y promociones</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>Desde <strong>Caja</strong> elige la cuenta. Revisa los productos que se cobran.</li>
+            <li>Agrega propina (por porcentaje o monto), aplica una promoción si tienes permiso y, si el cliente es frecuente, toca <strong>Agregar celular</strong>.</li>
+            <li>Cobra en efectivo, tarjeta o transferencia; puedes dividir el pago entre varios métodos. La app calcula el cambio.</li>
+            <li>Sin internet también se cobra: queda guardado y se sincroniza solo.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#cobro">Cobro y propinas</a> y <a href="/documentacion#sin-internet">Sin internet</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="mostrador">
+          <summary><span class="guia-titulo">Cafetería o mostrador: cobrar al pedir</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>Enciende el <strong>modo cafetería</strong> en <strong>Configuración → Sistema</strong>, en las funciones opcionales.</li>
+            <li>El pedido se cobra al tomarlo y la comanda sigue en cocina; el ticket dice con qué nombre o número se llama al cliente.</li>
+            <li>Si el cliente agrega algo después, se cobra un <strong>complemento</strong>: solo la diferencia.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#cafeteria">Cafetería y mostrador</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="corte">
+          <summary><span class="guia-titulo">Hacer el corte del día</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>Al terminar, en <strong>Caja</strong> pulsa cerrar y cuenta el efectivo.</li>
+            <li>La app compara lo vendido por forma de pago contra lo contado y muestra la diferencia, con las propinas separadas (efectivo y tarjeta).</li>
+            <li>Los retiros y gastos del turno se descuentan solos. Cierra cada día: no dejes el turno abierto de un día para otro.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#caja">Caja y cortes</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <!-- ── Etapa 4 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-4" data-etapa>
+        <h2>4. Controlar tus costos <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">Saber cuánto te cuesta cada platillo y cuánto ganas de verdad.</p>
+
+        <details class="guia" data-guia="recetas">
+          <summary><span class="guia-titulo">Recetas y costo por platillo</span><span class="guia-tiempo">30 min</span></summary>
+          <ol>
+            <li>En <strong>Inventario</strong> da de alta tus insumos con su unidad y costo (puedes partir de las plantillas de <strong>Configuración → Plantillas Insumos</strong>).</li>
+            <li>En <strong>Recetas</strong> indica lo que lleva una porción de cada platillo.</li>
+            <li>La app calcula el costo y el margen; cada venta descuenta los insumos sola.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#carta">Carta, recetas y extras</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="inventario">
+          <summary><span class="guia-titulo">Inventario, mermas y proveedores</span><span class="guia-tiempo">20 min</span></summary>
+          <ol>
+            <li>Pon el mínimo de cada insumo: la app avisa cuando baja.</li>
+            <li>Registra las mermas (lo que se tira o se echa a perder). Al anular un pedido que ya se preparó, la app pregunta si se perdió la comida para contarlo como merma.</li>
+            <li>En <strong>Proveedores</strong> guarda sus datos y manda pedidos por WhatsApp, a mano o sugeridos por la IA.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#inventario">Inventario y compras</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="reportes">
+          <summary><span class="guia-titulo">Gastos fijos y utilidad real</span><span class="guia-tiempo">15 min</span></summary>
+          <ol>
+            <li>Captura renta, luz, sueldos y demás en <strong>Configuración → Gastos Fijos</strong>.</li>
+            <li>En <strong>Reportes</strong> ve ventas por producto, categoría, empleado y hora, y el estado de resultados del mes.</li>
+            <li>Exporta a Excel o PDF para tu contador.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#reportes">Reportes y finanzas</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <!-- ── Etapa 5 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-5" data-etapa>
+        <h2>5. Vender por internet <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">WhatsApp, tienda en línea y menú digital. Necesitas internet en el local; vender en el salón sigue funcionando sin él.</p>
+
+        <details class="guia" data-guia="whatsapp">
+          <summary><span class="guia-titulo">Conectar el WhatsApp de tu negocio</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>En la tablet servidor abre <strong>Configuración → WhatsApp</strong> y pulsa <strong>Mostrar QR</strong>.</li>
+            <li>En el celular del negocio: WhatsApp → ⋮ → Dispositivos vinculados → Vincular dispositivo, y escanea.</li>
+            <li>Cuando diga <strong>Conectado</strong>, manda un mensaje de prueba. Activa “Avisarme si el bot falla” y deja tu teléfono.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#whatsapp">WhatsApp y menú digital</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="bot">
+          <summary><span class="guia-titulo">Bot de pedidos y tiempo estimado</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>En la misma pantalla ajusta el horario, el pedido mínimo, las formas de pago y la bienvenida.</li>
+            <li>Activa los tiempos estimados: el bot le dice al cliente cuánto tardará su pedido según tu cocina real y te avisa si se retrasa.</li>
+            <li>La hora del bot es la de tu tablet: no hay que configurar zona horaria.</li>
+            <li>Escríbele al bot desde otro celular y haz un pedido de prueba: llega a la caja como cualquier otro.</li>
+          </ol>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="tienda">
+          <summary><span class="guia-titulo">Tu tienda en línea</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>Pídenos encenderla: queda en <code>restia.download/tienda/&lt;tu-local&gt;</code>, con tu carta, fotos y buscador.</li>
+            <li>El cliente arma su pedido como en una app de comida rápida, con su cuenta, sus pedidos y favoritos; el pedido llega a tu caja y suena la alarma hasta que alguien lo atiende.</li>
+            <li>Para cobrar en línea con Mercado Pago, mándanos tu token de acceso y lo configuramos de forma segura.</li>
+            <li>Comparte el enlace en tus redes y en tu WhatsApp.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#tienda">Tienda en línea</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="menu-digital">
+          <summary><span class="guia-titulo">Menú digital y pantallas</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>En <strong>Configuración → QR y Pantallas</strong> genera el PDF con los <strong>QR de las mesas</strong> y copia los enlaces de la <strong>pantalla del comensal</strong> (la que mira el cliente en la caja) y del <strong>monitor de pedidos</strong>.</li>
+            <li>Imprime los QR y ponlos en las mesas: el cliente ve tu carta con precios y disponibilidad sin instalar nada.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#pantallas">Pantallas públicas</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <!-- ── Etapa 6 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-6" data-etapa>
+        <h2>6. Que tus clientes regresen <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">Conoce a tus clientes, prémialos y escucha lo que opinan.</p>
+
+        <details class="guia" data-guia="fidelidad">
+          <summary><span class="guia-titulo">Programa de cliente frecuente</span><span class="guia-tiempo">15 min</span></summary>
+          <ol>
+            <li>Abre <strong>Configuración → Fidelidad</strong>. Viene apagado.</li>
+            <li>Elige cómo gana el cliente: <strong>sellos</strong> (por compra o por producto), <strong>puntos</strong> (por cada tantos pesos) o <strong>cashback</strong> (un porcentaje en saldo). Pon la compra mínima y si vence.</li>
+            <li>Agrega tus recompensas: un producto gratis, un descuento en pesos o en porcentaje. Ejemplo: 10 sellos = café gratis.</li>
+            <li>Enciende el programa. En <strong>Caja</strong> aparece <strong>Agregar celular</strong>: el cliente gana al pagar y ve su saldo en el ticket.</li>
+            <li>Para canjear, el cliente recibe un código de 6 dígitos por WhatsApp y te lo dicta. Sin WhatsApp, un encargado con permiso puede autorizarlo escribiendo el motivo.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#fidelidad">Programa de cliente frecuente</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="resenas">
+          <summary><span class="guia-titulo">Reseñas por WhatsApp</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>Entra al <a href="https://app.restia.download/portal/">portal del dueño</a> con tu cuenta del restaurante.</li>
+            <li>En <strong>Cuenta → Avisos por WhatsApp</strong> guarda tu número: ahí te llegan las calificaciones malas para que las atiendas.</li>
+            <li>En <strong>Reseñas</strong> enciéndelas, pega el enlace de tu ficha de Google y elige cuántos minutos después de pagar se pregunta.</li>
+            <li>Pulsa <strong>Mandarme una de prueba</strong>. Las buenas notas se invitan a Google; las malas te llegan a ti.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#resenas">Reseñas por WhatsApp</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="clientes">
+          <summary><span class="guia-titulo">Clientes, reservas y promociones</span><span class="guia-tiempo">15 min</span></summary>
+          <ol>
+            <li>En <strong>Clientes</strong> ve quién viene, cuánto gasta y qué pide más.</li>
+            <li>En <strong>Reservas</strong> agenda mesas y manda el recordatorio por WhatsApp.</li>
+            <li>En <strong>Promociones</strong> (app o portal) crea descuentos por día, horario, categoría o platillo.</li>
+            <li>En <strong>Configuración → Mensajes</strong> elige los mensajes de seguimiento: gracias, te extrañamos, cumpleaños.</li>
+          </ol>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <!-- ── Etapa 7 ─────────────────────────────────────────────── -->
+      <section class="guias-etapa" id="etapa-7" data-etapa>
+        <h2>7. Dirigir desde lejos y cuidar tus datos <span class="guias-etapa-avance" data-avance-etapa></span></h2>
+        <p class="subtitulo">El restaurante en tu celular, tus datos a salvo y la app al día.</p>
+
+        <details class="guia" data-guia="portal">
+          <summary><span class="guia-titulo">El portal del dueño</span><span class="guia-tiempo">10 min</span></summary>
+          <ol>
+            <li>Entra a <a href="https://app.restia.download/portal/">app.restia.download/portal</a> desde el celular o la computadora.</li>
+            <li><strong>Resumen</strong>: ventas de hoy, de la semana y del mes. <strong>Cortes</strong> y <strong>Caja</strong>: cómo cerró cada turno.</li>
+            <li>Edita la carta, las promociones y las frases del ticket sin ir al local; con varias sucursales, compáralas en <strong>Sucursales</strong>.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#portal">Portal del dueño</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="respaldos">
+          <summary><span class="guia-titulo">Respaldos: revisa que existan y saca una copia</span><span class="guia-tiempo">5 min</span></summary>
+          <ol>
+            <li>El respaldo se hace solo cada día y se guardan los últimos 7. Revisa en <strong>Configuración → Estado</strong> que el último sea de hoy o ayer.</li>
+            <li>Copia de vez en cuando la carpeta de respaldos a un disco externo o a la nube.</li>
+            <li>¿Vas a cambiar de tablet? Nunca desinstales la app para “arreglarla”: sigue la guía de cambio de equipo.</li>
+          </ol>
+          <p class="guia-mas">Más detalle: <a href="/documentacion#respaldos">Respaldos y restauración</a> y <a href="/documentacion#cambio-equipo">Cambiar de tablet</a>.</p>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+
+        <details class="guia" data-guia="actualizar">
+          <summary><span class="guia-titulo">Mantener la app al día</span><span class="guia-tiempo">2 min</span></summary>
+          <ol>
+            <li>Cuando hay versión nueva, la app lo avisa en su tarjeta de actualización: tócala y acepta. Tus datos se quedan.</li>
+            <li>Actualiza fuera del servicio, con la tablet conectada a la corriente. Lo nuevo de cada versión está en <a href="/documentacion#novedades">Novedades</a>.</li>
+          </ol>
+          <label class="guia-listo"><input type="checkbox"> Listo</label>
+        </details>
+      </section>
+
+      <aside class="aviso info guias-ayuda">
+        <strong>¿Te atoraste en algún paso?</strong>
+        <p>Busca el tema en la <a href="/documentacion">documentación</a>, revisa las <a href="/preguntas">preguntas frecuentes</a> o escríbenos a <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>: te acompañamos en la puesta en marcha.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    <div class="contenedor">
+      <span class="pie-marca"><img src="/img/logo-restia-marca.png" alt="RestIA" aria-hidden="true" width="22" height="22"> © 2026 RestIA · Punto de venta para restaurantes</span>
+      <nav aria-label="Pie de página">
+        <a href="/documentacion">Documentación</a>
+        <a href="https://app.restia.download/instalar">Instalar</a>
+        <a href="/recorrido">Recorrido</a>
+        <a href="/demo">Demo</a>
+        <a href="/guias">Guías</a>
+        <a href="/preguntas">Preguntas frecuentes</a>
+        <a href="https://app.restia.download/portal/">Portal del dueño</a>
+        <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="/guias.js?v=20261224" defer></script>
+</body>
+</html>
