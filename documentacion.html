@@ -14,7 +14,7 @@
   <link rel="icon" href="/img/logo-restia-32.png" sizes="32x32" type="image/png">
   <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
-  <link rel="stylesheet" href="/estilos.css?v=20261134">
+  <link rel="stylesheet" href="/estilos.css?v=20261224">
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -30,7 +30,7 @@
         <a href="/#funciones">Funciones</a>
         <a href="/recorrido">Recorrido</a>
         <a href="/demo">Demo</a>
-        <a href="/videos">Videos</a>
+        <a href="/guias">Guías</a>
         <a href="/documentacion" aria-current="page">Documentación</a>
         <a href="https://app.restia.download/instalar">Instalar</a>
         <a class="boton secundario" href="https://app.restia.download/portal/">Entrar al portal</a>
@@ -46,7 +46,7 @@
           <a href="/#panel">Panel de administración</a>
           <a href="/recorrido">Recorrido</a>
           <a href="/demo">Demo interactiva</a>
-          <a href="/videos">Videos</a>
+          <a href="/guias">Guías</a>
           <a href="/documentacion">Documentación</a>
           <a href="https://app.restia.download/instalar">Instalar RestIA</a>
           <a href="/preguntas">Preguntas frecuentes</a>
@@ -69,7 +69,7 @@
           <button type="button" id="limpiar-busqueda" class="boton secundario">Limpiar</button>
           <p id="conteo-busqueda" role="status" aria-live="polite"></p>
         </div>
-        <p class="doc-meta">Última revisión: noviembre de 2026 · ¿No encuentras algo? Revisa las <a href="/preguntas">preguntas frecuentes</a> o escríbenos a <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>. ¿Prefieres tocar la interfaz antes de leer? Prueba la <a href="/demo">demo interactiva</a> (una muestra del flujo de salón).</p>
+        <p class="doc-meta">Última revisión: diciembre de 2026 (versión 1.0.57) · ¿Empiezas? Sigue las <a href="/guias">guías paso a paso</a> y marca tu avance · ¿No encuentras algo? Revisa las <a href="/preguntas">preguntas frecuentes</a> o escríbenos a <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>. ¿Prefieres tocar la interfaz antes de leer? Prueba la <a href="/demo">demo interactiva</a> (una muestra del flujo de salón).</p>
       </header>
 
       <div class="doc">
@@ -96,8 +96,11 @@
           <a href="#equipo">19. Equipo y permisos</a>
           <a href="#soporte">20. Soporte</a>
           <a href="#problemas">21. Solución de problemas</a>
-          <a href="#novedades">22. Novedades</a>
-          <a href="#glosario">23. Glosario</a>
+          <a href="#tienda">22. Tienda en línea</a>
+          <a href="#fidelidad">23. Cliente frecuente</a>
+          <a href="#resenas">24. Reseñas por WhatsApp</a>
+          <a href="#novedades">25. Novedades</a>
+          <a href="#glosario">26. Glosario</a>
         </nav>
 
         <article class="articulo">
@@ -717,10 +720,98 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
             <p>Si nada de esto lo resuelve, escríbenos con el código de equipo y una captura: con eso se revisa el caso sin adivinar.</p>
           </section>
 
+          <section class="doc-seccion" data-doc-seccion id="tienda">
+            <h2>22. Tienda en línea <a class="volver" href="#indice">Índice ↑</a></h2>
+            <p>Tu carta como una app de pedidos, en <code>restia.download/tienda/&lt;tu-local&gt;</code>: con fotos, buscador y tus categorías. El cliente no instala nada y el pedido llega a tu caja como cualquier otro.</p>
+            <h3>Cómo se enciende</h3>
+            <ol>
+              <li>Pídenos encenderla para tu local: se activa desde la consola del proveedor.</li>
+              <li>La carta sale de la de tu tablet, con sus fotos y disponibilidad. Si la tablet está apagada, la tienda muestra la última carta guardada.</li>
+              <li>Comparte el enlace en tus redes, en tu WhatsApp y en tus QR.</li>
+            </ol>
+            <h3>Lo que ve tu cliente</h3>
+            <ul>
+              <li><strong>Mi cuenta</strong> y <strong>Mis pedidos</strong>: su historial y el pedido en curso.</li>
+              <li><strong>Favoritos</strong> y <strong>nota a cocina</strong> en cada pedido.</li>
+              <li>Si tienes varias sucursales, elige a cuál le pide.</li>
+            </ul>
+            <h3>En el restaurante</h3>
+            <p>Un pedido nuevo hace sonar una <strong>alarma continua</strong> en la tablet, al volumen máximo, hasta que alguien lo atiende. Se cobra y se manda a cocina igual que uno del salón.</p>
+            <div class="aviso info">
+              <strong>Cobro en línea</strong>
+              <p>Para que el cliente pague con tarjeta al pedir, usamos Mercado Pago con la cuenta de tu restaurante. Mándanos tu token de acceso y lo configuramos con verificación en dos pasos; nunca se muestra en pantalla.</p>
+            </div>
+          </section>
+
+          <section class="doc-seccion" data-doc-seccion id="fidelidad">
+            <h2>23. Programa de cliente frecuente <a class="volver" href="#indice">Índice ↑</a></h2>
+            <p>Premia a quien regresa con <strong>sellos</strong>, <strong>puntos</strong> o <strong>cashback</strong>. Viene <strong>apagado</strong>: tú eliges las reglas y lo enciendes cuando esté listo. Funciona en la tablet y en la PC, y el saldo de cada cliente queda registrado movimiento por movimiento.</p>
+            <h3>Configurarlo</h3>
+            <ol>
+              <li>Abre <strong>Configuración → Fidelidad</strong>.</li>
+              <li>Elige cómo gana el cliente:
+                <ul>
+                  <li><strong>Sellos:</strong> por cada compra o por cada producto (por ejemplo, 1 sello por café).</li>
+                  <li><strong>Puntos:</strong> 1 punto por cada tantos pesos (por ejemplo, cada $10).</li>
+                  <li><strong>Cashback:</strong> un porcentaje de la cuenta regresa como saldo en pesos.</li>
+                </ul>
+              </li>
+              <li>Pon la <strong>compra mínima</strong> para ganar (la propina no cuenta) y si el saldo <strong>vence</strong> a los tantos días.</li>
+              <li>Agrega <strong>recompensas</strong>: un producto gratis de tu carta, un descuento en pesos o en porcentaje, con lo que cuestan (por ejemplo, 10 sellos).</li>
+              <li>Enciende el interruptor. Sin al menos una recompensa no se puede encender (salvo cashback, que se usa en pesos).</li>
+            </ol>
+            <h3>En la caja</h3>
+            <ol>
+              <li>Al cobrar, toca <strong>Agregar celular</strong> y escribe el número del cliente. Si es nuevo, se da de alta en ese momento.</li>
+              <li>Ves su saldo y las recompensas que ya alcanza. Al pagar, gana lo que corresponde y su saldo sale en el ticket (lo puedes ocultar en Configuración → Sistema → Ticket).</li>
+              <li>Para <strong>canjear</strong>, toca <strong>Canjear</strong>: al cliente le llega por WhatsApp un código de 6 dígitos que vence en 10 minutos, y te lo dicta. El descuento se aplica y el saldo se descuenta al cobrar.</li>
+              <li>Si el WhatsApp no sale, un encargado con el permiso <strong>Ajustar fidelidad</strong> puede autorizar el canje escribiendo el motivo; queda registrado.</li>
+            </ol>
+            <p>Después de cada compra en la que gana, el cliente recibe un WhatsApp con su saldo (“Llevas 7 sellos. Te faltan 3 para tu café gratis”), solo entre 9:00 y 21:30, uno al día como máximo, y puede darse de baja respondiendo BAJA. Puedes apagar estos avisos.</p>
+            <div class="aviso info">
+              <strong>Sin internet</strong>
+              <p>Se puede cobrar con cliente frecuente: lo que gana se suma al volver la red. Lo que no se puede sin conexión es canjear con código, porque el código llega por WhatsApp.</p>
+            </div>
+            <div class="aviso ojo">
+              <strong>El cashback es dinero que debes</strong>
+              <p>El saldo de cashback es un descuento que tus clientes pueden usar. Recomendamos ponerle vencimiento.</p>
+            </div>
+          </section>
+
+          <section class="doc-seccion" data-doc-seccion id="resenas">
+            <h2>24. Reseñas por WhatsApp <a class="volver" href="#indice">Índice ↑</a></h2>
+            <p>Un rato después de pagar, el cliente que te dio su WhatsApp recibe una encuesta de un toque: de 1 a 5 estrellas. Si califica bien, lo invitamos a dejar su reseña en Google; si califica mal, le preguntamos qué pasó y <strong>te llega a ti</strong> para que lo atiendas antes de que lo publique.</p>
+            <h3>Encenderlas</h3>
+            <ol>
+              <li>Entra al <a href="https://app.restia.download/portal/">portal del dueño</a> con la cuenta de tu restaurante.</li>
+              <li>En <strong>Cuenta → Avisos por WhatsApp</strong> guarda tu número: ahí llegan las calificaciones malas.</li>
+              <li>En <strong>Reseñas</strong> enciéndelas, pega el enlace de tu ficha de Google y elige cuántos minutos después de pagar se pregunta.</li>
+              <li>Pulsa <strong>Mandarme una de prueba</strong> para verla en tu teléfono.</li>
+            </ol>
+            <ul>
+              <li>Se pregunta como máximo una vez al mes por cliente y nunca de noche.</li>
+              <li>Quien responde <strong>BAJA</strong> no vuelve a recibir encuestas.</li>
+              <li>En <strong>Reseñas</strong> ves el promedio, cuántas se mandaron y los comentarios.</li>
+            </ul>
+          </section>
+
           <section class="doc-seccion" data-doc-seccion id="novedades">
-            <h2>22. Novedades <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>25. Novedades <a class="volver" href="#indice">Índice ↑</a></h2>
             <p>Lo más reciente que cambió en la app, tomado del historial de versiones.</p>
             <ul class="novedades">
+              <li class="novedad">
+                <h3><span class="version">Dic 2026</span> versiones 1.0.47 a 1.0.57</h3>
+                <ul>
+                  <li><strong>Programa de cliente frecuente</strong> (1.0.57): sellos, puntos o cashback configurables, canje con código por WhatsApp, saldo en el ticket y aviso al cliente.</li>
+                  <li><strong>Zona horaria automática</strong> (1.0.56): el bot de WhatsApp y los avisos usan la hora de tu tablet; ya no responde “estamos cerrados” por error.</li>
+                  <li><strong>Reseñas por WhatsApp</strong> (1.0.55): encuesta de un toque, las buenas a Google y las malas a ti. Al anular un pedido ya preparado, se puede contar como merma.</li>
+                  <li>Cortes de caja por fecha de cierre y grupos de extras compartidos entre varias bebidas (1.0.54).</li>
+                  <li>Frases del ticket desde el portal y opciones de “qué sale en el ticket”; logo convertido a blanco y negro para que imprima nítido (1.0.51–1.0.53).</li>
+                  <li><strong>Tienda en línea</strong> con fotos, buscador, cuenta del cliente, historial, favoritos y cobro con Mercado Pago; alarma continua en la tablet con cada pedido nuevo (1.0.47–1.0.50).</li>
+                  <li>Tiempo estimado al cliente de WhatsApp calculado con la cocina real, y aviso si un pedido se retrasa.</li>
+                  <li>Portal: pestañas Sucursales, Ticket y Reseñas.</li>
+                </ul>
+              </li>
               <li class="novedad">
                 <h3><span class="version">Nov 2026</span> mejoras de operación</h3>
                 <ul>
@@ -762,7 +853,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
           </section>
 
           <section class="doc-seccion" data-doc-seccion id="glosario">
-            <h2>23. Glosario <a class="volver" href="#indice">Índice ↑</a></h2>
+            <h2>26. Glosario <a class="volver" href="#indice">Índice ↑</a></h2>
             <dl class="glosario">
               <dt>Comanda</dt><dd>El pedido que va a cocina, sin precios, con platillos, extras y notas.</dd>
               <dt>KDS</dt><dd>La pantalla de cocina: comandas, tiempos y estados de cada platillo.</dd>
@@ -791,7 +882,7 @@ python restaurar_backup.py --archivo respaldo_2026-11-24.sql --recrear --si</cod
         <a href="https://app.restia.download/instalar">Instalar</a>
         <a href="/recorrido">Recorrido</a>
         <a href="/demo">Demo</a>
-        <a href="/videos">Videos</a>
+        <a href="/guias">Guías</a>
         <a href="/preguntas">Preguntas frecuentes</a>
         <a href="https://app.restia.download/portal/">Portal del dueño</a>
         <a href="mailto:restiasoft@gmail.com">restiasoft@gmail.com</a>
