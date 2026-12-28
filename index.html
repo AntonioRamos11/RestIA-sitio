@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RestIA · Punto de venta y tienda en línea para restaurantes · primer mes gratis</title>
-  <meta name="description" content="Punto de venta con tienda en línea propia para tu restaurante. Mesas, pedidos, cocina, caja, inventario y un panel de administración completo en tu computadora con Windows o en tablets y teléfonos Android, aunque se caiga el internet. Y tu negocio en vivo desde el celular.">
+  <title>RestIA · Sistema para restaurantes con tienda en línea · primer mes gratis</title>
+  <meta name="description" content="El sistema completo para tu restaurante, con tienda en línea propia. Mesas, pedidos, cocina, caja, inventario y un panel de administración completo en tu computadora con Windows o en tablets y teléfonos Android, aunque se caiga el internet. Y tu negocio en vivo desde el celular.">
   <meta name="theme-color" content="#0b1120">
   <meta property="og:title" content="RestIA · Tu restaurante, desde donde estés">
   <meta property="og:description" content="Punto de venta para Windows y Android: mesas, cocina, caja, inventario, reportes y panel de administración.">
@@ -14,8 +14,8 @@
   <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
   <link rel="canonical" href="https://restia.download/">
-  <link rel="stylesheet" href="/estilos.css?v=20261228c">
-  <script src="/inicio.js?v=20261228c" defer></script>
+  <link rel="stylesheet" href="/estilos.css?v=20261228e">
+  <script src="/inicio.js?v=20261228d" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -45,6 +45,7 @@
           <a class="cerrar" href="#cerrar" aria-label="Cerrar menú">Cerrar ✕</a>
           <a href="#dispositivos">Windows y Android</a>
           <a href="#prueba">Pruébalo aquí</a>
+          <a href="#dolores">Lo que resuelve</a>
           <a href="#tienda">Tienda en línea</a>
           <a href="#la-app">La app</a>
           <a href="#panel">Panel de administración</a>
@@ -70,9 +71,9 @@
     <section class="heroe">
       <div class="contenedor">
         <div class="heroe-texto">
-          <a class="pildora" href="#tienda"><i></i> Nuevo: tu propia tienda en línea <span aria-hidden="true">→</span></a>
-          <h1>Tu restaurante, vendiendo directo. <em>Sin regalarle comisiones a las apps.</em></h1>
-          <p class="entrada">Punto de venta, cocina, caja e inventario en tu computadora con Windows o en tablets y teléfonos Android, que <strong>no se detiene aunque se caiga el internet</strong>. Y tu propia <strong>tienda en línea</strong> para que tus clientes te pidan directo a ti.</p>
+          <a class="pildora" href="#dolores"><i></i> Punto de venta + tienda en línea <span aria-hidden="true">→</span></a>
+          <h1>Todo tu restaurante en un solo sistema. <em>Y con tu propia tienda en línea.</em></h1>
+          <p class="entrada">Pedidos, cocina, caja, inventario y reportes en tu computadora con Windows o en tablets y teléfonos Android, <strong>aunque se caiga el internet</strong>. Y tus clientes te piden directo desde <strong>tu tienda en línea</strong>, sin comisiones de apps.</p>
           <ul class="oferta" aria-label="La oferta">
             <li>🎁 <b>Primer mes gratis</b></li>
             <li>✋ <b>Sin plazo forzoso</b></li>
@@ -235,43 +236,57 @@
       </div>
     </section>
 
-    <!-- ── Calculadora de comisiones (inicio.js) ──────────────────────── -->
-    <section id="calculadora" class="oscura">
+    <!-- ── Problemas del día a día → el sistema ─────────────────────── -->
+    <section id="dolores" class="alterna">
       <div class="contenedor">
         <div class="encabezado-seccion centro">
-          <span class="etiqueta">Haz cuentas</span>
-          <h2>¿Cuánto les estás regalando a las apps de reparto?</h2>
-          <p class="subtitulo">Mueve los controles con los números de tu negocio. Muchas apps cobran entre 20% y 30% por pedido: revisa tu estado de cuenta.</p>
+          <span class="etiqueta">El sistema</span>
+          <h2>Lo que te quita el sueño en el restaurante, resuelto</h2>
+          <p class="subtitulo">RestIA es el sistema completo para operar tu negocio: pedidos, cocina, caja, inventario y reportes, en la computadora o la tablet que ya tienes.</p>
         </div>
-        <div class="calc">
-          <div class="calc-controles">
-            <label class="calc-campo">
-              <span>Lo que vendes al mes por apps de reparto <output id="calc-ventas-txt">$40,000</output></span>
-              <input id="calc-ventas" type="range" min="5000" max="300000" step="5000" value="40000">
-            </label>
-            <label class="calc-campo">
-              <span>Comisión que te cobran <output id="calc-comision-txt">25%</output></span>
-              <input id="calc-comision" type="range" min="10" max="35" step="1" value="25">
-            </label>
-            <label class="calc-campo">
-              <span>Pedidos que podrías pasar a tu propia tienda <output id="calc-parte-txt">30%</output></span>
-              <input id="calc-parte" type="range" min="10" max="100" step="5" value="30">
-            </label>
-            <p class="calc-nota">Tus clientes frecuentes ya te conocen: con tu enlace y tu QR te pueden pedir directo. En tu tienda no hay comisión de app de reparto; si cobras en línea, solo la de Mercado Pago.</p>
-          </div>
-          <div class="calc-resultado" aria-live="polite">
-            <p class="calc-hoy">Hoy pagas en comisiones <b id="calc-hoy">$10,000</b> al mes</p>
-            <p class="calc-gran">Podrías recuperar<br><b id="calc-mes">$3,000</b> <span>al mes</span></p>
-            <p class="calc-anio">Son <b id="calc-anio">$36,000</b> al año que se quedan en tu negocio.</p>
-            <a class="boton whatsapp grande" data-wa="calculadora" href="https://wa.me/526184458972?text=Hola%2C%20hice%20la%20calculadora%20de%20RestIA%20y%20quiero%20mi%20tienda%20en%20l%C3%ADnea." target="_blank" rel="noopener">Quiero recuperarlo: cotiza por WhatsApp</a>
-            <p class="calc-oferta">🎁 Primer mes gratis · Sin plazo forzoso</p>
-          </div>
+        <div class="dolores">
+          <article class="dolor">
+            <p class="dolor-antes">😩 “Se perdió la comanda” o “eso no fue lo que pedí”</p>
+            <h3>Cada pedido llega a cocina al momento</h3>
+            <p>El mesero lo toma en su teléfono o en la caja, con extras y notas, y la cocina lo ve en pantalla con su cronómetro.</p>
+            <a href="/demo">Probar el salón y la cocina →</a>
+          </article>
+          <article class="dolor">
+            <p class="dolor-antes">😩 “La caja no cuadra y no sé por qué”</p>
+            <h3>Caja clara al centavo</h3>
+            <p>Efectivo, tarjeta y transferencia en tiempo real, propinas aparte y corte con arqueo que te dice si cuadró.</p>
+            <a href="#la-app">Ver la caja →</a>
+          </article>
+          <article class="dolor">
+            <p class="dolor-antes">😩 “No sé cuánto gano en cada platillo”</p>
+            <h3>Costos, inventario y reportes</h3>
+            <p>Con la receta sabes cuánto te cuesta cada platillo. Lo que vendes se descuenta solo y ves tu utilidad real del mes.</p>
+            <a href="#panel">Ver el panel del dueño →</a>
+          </article>
+          <article class="dolor">
+            <p class="dolor-antes">😩 “Se cayó el internet y se detuvo todo”</p>
+            <h3>Sigue funcionando sin internet</h3>
+            <p>Todo vive en tu restaurante: tomas pedidos, cobras e imprimes igual. Al volver la conexión, se sincroniza solo.</p>
+            <a href="#como-funciona">Cómo funciona →</a>
+          </article>
+          <article class="dolor">
+            <p class="dolor-antes">😩 “No puedo estar en el local todo el día”</p>
+            <h3>Tu negocio en vivo desde el celular</h3>
+            <p>Ventas, cortes, inventario y la carta desde el portal del dueño, donde estés. Y el resumen del día por WhatsApp.</p>
+            <a href="https://app.restia.download/portal/">Ver el portal →</a>
+          </article>
+          <article class="dolor">
+            <p class="dolor-antes">😩 “Las apps de reparto se quedan con mi ganancia”</p>
+            <h3>Y además, tu propia tienda en línea</h3>
+            <p>Tus clientes te piden directo desde tu enlace o tu QR, y el pedido entra a la misma caja y cocina.</p>
+            <a href="#tienda">Ver la tienda →</a>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- ── Tienda en línea ───────────────────────────────────────────── -->
-    <section id="tienda" class="alterna">
+    <section id="tienda">
       <div class="contenedor dos tienda-bloque">
         <div>
           <span class="etiqueta">Tienda en línea</span>
@@ -357,6 +372,41 @@
               <p class="vivo-vacio" hidden>No encontramos ese platillo. Prueba con otra palabra.</p>
               <p class="vivo-pie"><span class="vivo-cuenta">0</span> platillos · se actualiza sola</p>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Calculadora de comisiones (inicio.js) ──────────────────────── -->
+    <section id="calculadora" class="oscura">
+      <div class="contenedor">
+        <div class="encabezado-seccion centro">
+          <span class="etiqueta">Haz cuentas</span>
+          <h2>¿Vendes por apps de reparto? Haz cuentas</h2>
+          <p class="subtitulo">Mueve los controles con los números de tu negocio. Muchas apps cobran entre 20% y 30% por pedido: revisa tu estado de cuenta.</p>
+        </div>
+        <div class="calc">
+          <div class="calc-controles">
+            <label class="calc-campo">
+              <span>Lo que vendes al mes por apps de reparto <output id="calc-ventas-txt">$40,000</output></span>
+              <input id="calc-ventas" type="range" min="5000" max="300000" step="5000" value="40000">
+            </label>
+            <label class="calc-campo">
+              <span>Comisión que te cobran <output id="calc-comision-txt">25%</output></span>
+              <input id="calc-comision" type="range" min="10" max="35" step="1" value="25">
+            </label>
+            <label class="calc-campo">
+              <span>Pedidos que podrías pasar a tu propia tienda <output id="calc-parte-txt">30%</output></span>
+              <input id="calc-parte" type="range" min="10" max="100" step="5" value="30">
+            </label>
+            <p class="calc-nota">Tus clientes frecuentes ya te conocen: con tu enlace y tu QR te pueden pedir directo. En tu tienda no hay comisión de app de reparto; si cobras en línea, solo la de Mercado Pago.</p>
+          </div>
+          <div class="calc-resultado" aria-live="polite">
+            <p class="calc-hoy">Hoy pagas en comisiones <b id="calc-hoy">$10,000</b> al mes</p>
+            <p class="calc-gran">Podrías recuperar<br><b id="calc-mes">$3,000</b> <span>al mes</span></p>
+            <p class="calc-anio">Son <b id="calc-anio">$36,000</b> al año que se quedan en tu negocio.</p>
+            <a class="boton whatsapp grande" data-wa="calculadora" href="https://wa.me/526184458972?text=Hola%2C%20hice%20la%20calculadora%20de%20RestIA%20y%20quiero%20mi%20tienda%20en%20l%C3%ADnea." target="_blank" rel="noopener">Quiero recuperarlo: cotiza por WhatsApp</a>
+            <p class="calc-oferta">🎁 Primer mes gratis · Sin plazo forzoso</p>
           </div>
         </div>
       </div>
