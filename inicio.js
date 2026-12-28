@@ -280,3 +280,152 @@
   pintarCats();
   volverACarta();
 })();
+
+/* Tienda real en vivo: lee la carta pública de restia-prueba (mismo origen,
+   la misma API que usa la tienda) y la muestra en un celular. Solo lectura:
+   para pedir, el visitante abre la tienda real. Se carga al acercarse y se
+   refresca cada minuto mientras está a la vista. */
+(() => {
+  'use strict';
+
+  const raiz = document.getElementById('tienda-real');
+  if (!raiz || !window.fetch) return;
+  const LOCAL = 'restia-prueba';
+  const URL_TIENDA = `https://restia.download/tienda/${LOCAL}`;
+  const $ = (sel) => raiz.querySelector(sel);
+  const el = {
+    insignia: $('.vivo-insignia'),
+    insigniaTexto: $('.vivo-estado-texto'),
+    nombre: $('.vivo-nombre'),
+    cabEstado: $('.vivo-cab-estado'),
+    buscar: $('.vivo-buscar'),
+    cats: $('.vivo-cats'),
+    lista: $('.vivo-lista'),
+    vacio: $('.vivo-vacio'),
+    cuenta: $('.vivo-cuenta'),
+    hora: $('.vivo-hora'),
+  };
+
+  // Mismos íconos que la tienda cuando el platillo no tiene foto.
+  const ICONOS = [
+    [/hamburg|burger/, '🍔'], [/pizza/, '🍕'], [/taco|quesadill|burrito|gringa/, '🌮'],
+    [/alita|boneless|pollo|tender|nugget/, '🍗'], [/papa|frita|entrada|snack|nacho|botana/, '🍟'],
+    [/ensalad|bowl|saludable|veggie/, '🥗'], [/desayun|huevo|chilaquil|hotcake/, '🍳'],
+    [/cafe|capuch|latte|espresso|americano/, '☕'], [/\btes?\b|matcha|tisana/, '🍵'],
+    [/bebida|refresco|agua|jugo|limonad|soda|malteada|smoothie|frappe|licuado|horchata/, '🥤'],
+    [/postre|pastel|flan|helado|nieve|dulce|galleta|\bpan\b|brownie|churro/, '🍰'],
+    [/combo|paquete|promo/, '🍱'], [/hot ?dog|jocho/, '🌭'], [/sandw|torta|baguette/, '🥪'],
+  ];
+  const normalizar = (t) => String(t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const icono = (...textos) => {
+    for (const t of textos) {
+      const n = ` ${normalizar(t)} `;
+      for (const [re, ic] of ICONOS) if (re.test(n)) return ic;
+    }
+    return '🍽️';
+  };
+  const dinero = (n) => '$' + Number(n).toLocaleString('es-MX', { maximumFractionDigits: 2 });
+  const nodo = (tag, props = {}, ...hijos) => {
+    const n = Object.assign(document.createElement(tag), props);
+    hijos.forEach((h) => n.append(h));
+    return n;
+  };
+
+  let platillos = [];
+  let catActual = '';
+  let temporizador = null;
+  let visible = false;
+
+  function estado(clase, texto, cabecera) {
+    el.insignia.dataset.vivoEstado = clase;
+    el.insigniaTexto.textContent = texto;
+    el.cabEstado.textContent = cabecera;
+  }
+
+  function pintarHora() {
+    el.hora.textContent = new Date().toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function pintarCats() {
+    const cats = [...new Set(platillos.map((p) => p.categoria || 'Otros'))];
+    const todas = [''].concat(cats);
+    el.cats.replaceChildren(...todas.map((c) => {
+      const b = nodo('button', { type: 'button', className: 'prueba-cat', textContent: c ? `${icono(c)} ${c}` : 'Todo' });
+      b.setAttribute('role', 'tab');
+      b.setAttribute('aria-selected', String(c === catActual));
+      b.addEventListener('click', () => { catActual = c; pintarCats(); pintarLista(); });
+      return b;
+    }));
+  }
+
+  function pintarLista() {
+    const q = normalizar(el.buscar.value.trim());
+    const lista = platillos.filter((p) => (!catActual || (p.categoria || 'Otros') === catActual)
+      && (!q || normalizar(`${p.nombre} ${p.descripcion} ${p.categoria}`).includes(q)));
+    el.vacio.hidden = lista.length > 0 || !platillos.length;
+    el.lista.replaceChildren(...lista.slice(0, 40).map((p) => {
+      let imagen;
+      if (typeof p.foto === 'string' && p.foto.startsWith('/tienda/')) {
+        imagen = nodo('img', { src: p.foto, alt: '', loading: 'lazy', decoding: 'async', className: 'vivo-foto' });
+      } else {
+        imagen = nodo('span', { className: 'prueba-icono', textContent: icono(p.categoria, p.nombre) });
+        imagen.setAttribute('aria-hidden', 'true');
+      }
+      const pedir = nodo('a', { href: URL_TIENDA, target: '_blank', rel: 'noopener', className: 'vivo-pedir', textContent: 'Pedir ↗' });
+      pedir.setAttribute('aria-label', `Pedir ${p.nombre} en la tienda real`);
+      return nodo('li', {}, imagen,
+        nodo('span', { className: 'prueba-plat' },
+          nodo('b', { textContent: p.nombre }),
+          p.descripcion ? nodo('small', { textContent: p.descripcion }) : '',
+          nodo('span', { className: 'prueba-precio', textContent: dinero(p.precio) })),
+        pedir);
+    }));
+  }
+
+  async function cargar() {
+    pintarHora();
+    try {
+      const r = await fetch(`/tienda/api/${LOCAL}/carta`, { cache: 'no-store', credentials: 'omit' });
+      if (!r.ok) throw new Error(String(r.status));
+      const carta = await r.json();
+      // Los platillos de prueba interna no le dicen nada a un visitante.
+      platillos = (carta.platillos || []).filter((p) => p && p.nombre && !/\bprueba\b/i.test(p.nombre));
+      if (carta.restaurante) el.nombre.textContent = carta.restaurante;
+      if (carta.abierta && !carta.desconectada) {
+        estado('abierta', 'En vivo · abierta ahora', '● Abierta · pide para recoger');
+      } else if (carta.desconectada) {
+        estado('cerrada', 'En vivo · cerrada ahora',
+          'Cerrada ahora: la tablet del local está apagada, así que no acepta pedidos que nadie vería.');
+      } else {
+        estado('cerrada', 'En vivo · cerrada ahora', carta.mensaje || 'Cerrada en este momento.');
+      }
+      el.cuenta.textContent = platillos.length;
+      if (catActual && !platillos.some((p) => (p.categoria || 'Otros') === catActual)) catActual = '';
+      pintarCats();
+      pintarLista();
+    } catch (_) {
+      estado('error', 'Sin conexión con la tienda', 'No pudimos cargar la carta en este momento.');
+    }
+  }
+
+  function programar() {
+    clearInterval(temporizador);
+    temporizador = null;
+    if (visible && !document.hidden) temporizador = setInterval(cargar, 60000);
+  }
+
+  el.buscar.addEventListener('input', pintarLista);
+  document.addEventListener('visibilitychange', programar);
+
+  let cargada = false;
+  const alVer = (entradas) => {
+    visible = entradas.some((e) => e.isIntersecting);
+    if (visible && !cargada) { cargada = true; cargar(); }
+    programar();
+  };
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(alVer, { rootMargin: '300px' }).observe(raiz);
+  } else {
+    alVer([{ isIntersecting: true }]);
+  }
+})();
