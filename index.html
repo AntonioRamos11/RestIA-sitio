@@ -14,8 +14,8 @@
   <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
   <link rel="canonical" href="https://restia.download/">
-  <link rel="stylesheet" href="/estilos.css?v=20261228">
-  <script src="/inicio.js?v=20261228" defer></script>
+  <link rel="stylesheet" href="/estilos.css?v=20261228b">
+  <script src="/inicio.js?v=20261228b" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -205,6 +205,7 @@
           <div class="acciones centro">
             <a class="boton principal grande" href="mailto:restiasoft@gmail.com?subject=Quiero%20mi%20tienda%20en%20l%C3%ADnea%20con%20RestIA">La quiero para mi restaurante</a>
             <a class="boton secundario grande" href="/demo">Probar el salón y la caja</a>
+            <a class="boton secundario grande" href="#tienda-real">Ahora pide en una tienda real ↓</a>
             <button type="button" class="boton secundario grande prueba-repetir">Repetir</button>
           </div>
         </div>
@@ -239,7 +240,45 @@
         </ul>
       </div>
       <div class="contenedor">
-        <p class="acciones centro"><a class="boton principal grande" href="#prueba">Pruébala ahora</a> <a class="boton secundario grande" href="/guias#guia-tienda">Cómo se enciende</a></p>
+        <p class="acciones centro"><a class="boton principal grande" href="#tienda-real">Ver una tienda real en vivo ↓</a> <a class="boton secundario grande" href="#prueba">Probar la simulación</a> <a class="boton secundario grande" href="/guias#guia-tienda">Cómo se enciende</a></p>
+
+        <!-- Tienda real en vivo: lee la carta pública de restia-prueba (inicio.js) -->
+        <div class="vivo" id="tienda-real">
+          <div class="vivo-texto">
+            <span class="vivo-insignia" data-vivo-estado="cargando"><i></i> <span class="vivo-estado-texto">Conectando con la tienda real…</span></span>
+            <h3>No es una maqueta: esta es una tienda real, en vivo</h3>
+            <p>Es la tienda de nuestro restaurante de prueba, conectada a una tablet de verdad. Lo que ves en el celular sale de su carta en este momento. Busca un platillo, cambia de categoría y, cuando quieras, pide de verdad.</p>
+            <div class="vivo-qr">
+              <img src="/img/qr-tienda-prueba.svg" width="148" height="148" alt="Código QR de la tienda real de prueba">
+              <div>
+                <b>Pruébala en tu celular</b>
+                <p>Escanea el código con la cámara. Así la verían tus clientes desde un QR en tu mesa o tu mostrador.</p>
+              </div>
+            </div>
+            <ol class="vivo-pasos">
+              <li>Elige platillos y la hora para recoger.</li>
+              <li>Confirma tu WhatsApp con el código que te llega.</li>
+              <li>Sigue tu pedido en vivo: entra a nuestra tablet de demostración.</li>
+            </ol>
+            <p class="vivo-nota">Es un local de prueba: tu pedido no se cobra ni se entrega.</p>
+            <a class="boton principal grande" href="https://restia.download/tienda/restia-prueba" target="_blank" rel="noopener">Abrir la tienda real ↗</a>
+          </div>
+
+          <div class="vivo-cel" aria-label="Vista previa en vivo de la tienda real">
+            <div class="prueba-cel-barra"><span class="vivo-hora">--:--</span><span>restia.download/tienda/<b>restia-prueba</b></span></div>
+            <div class="vivo-cab">
+              <strong class="vivo-nombre">RestIA Prueba</strong>
+              <span class="vivo-cab-estado">Cargando la carta…</span>
+            </div>
+            <div class="vivo-cuerpo">
+              <input class="vivo-buscar" type="search" placeholder="🔍 Busca: tacos, pizza, horchata…" aria-label="Buscar en la carta real" autocomplete="off">
+              <div class="vivo-cats" role="tablist" aria-label="Categorías de la carta real"></div>
+              <ul class="vivo-lista" aria-live="polite"></ul>
+              <p class="vivo-vacio" hidden>No encontramos ese platillo. Prueba con otra palabra.</p>
+              <p class="vivo-pie"><span class="vivo-cuenta">0</span> platillos · se actualiza sola</p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
