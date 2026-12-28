@@ -1541,3 +1541,6 @@ section.oscura .calc-oferta { font-size: 14px; color: #a5f3fc; }
 }
 .con-oculto { position: fixed; top: -1000px; opacity: 0; }
 @media (max-width: 600px) { .con-campos { grid-template-columns: 1fr; } }
+/* Mensajes de venta dentro de la biblioteca /contenido */
+#ventas { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--borde); scroll-margin-top: 72px; }
+.con-titulo { font-size: clamp(28px, 4vw, 40px); margin: 6px 0 8px; }
