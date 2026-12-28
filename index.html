@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RestIA · Punto de venta para restaurantes en Windows y Android</title>
+  <title>RestIA · Punto de venta y tienda en línea para restaurantes · primer mes gratis</title>
   <meta name="description" content="Punto de venta con tienda en línea propia para tu restaurante. Mesas, pedidos, cocina, caja, inventario y un panel de administración completo en tu computadora con Windows o en tablets y teléfonos Android, aunque se caiga el internet. Y tu negocio en vivo desde el celular.">
   <meta name="theme-color" content="#0b1120">
   <meta property="og:title" content="RestIA · Tu restaurante, desde donde estés">
@@ -14,8 +14,8 @@
   <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
   <link rel="canonical" href="https://restia.download/">
-  <link rel="stylesheet" href="/estilos.css?v=20261228b">
-  <script src="/inicio.js?v=20261228b" defer></script>
+  <link rel="stylesheet" href="/estilos.css?v=20261228c">
+  <script src="/inicio.js?v=20261228c" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -57,7 +57,9 @@
           <a href="https://app.restia.download/instalar">Instalar RestIA</a>
           <a href="/preguntas">Preguntas frecuentes</a>
           <a href="https://app.restia.download/portal/">Entrar al portal</a>
-          <a href="#contacto">Pide una demostración</a>
+          <a href="#calculadora">Calcula tu ahorro</a>
+          <a href="#clientes">Clientes</a>
+          <a href="#contacto">Mes gratis: escríbenos</a>
         </nav>
       </div>
     </div>
@@ -69,13 +71,18 @@
       <div class="contenedor">
         <div class="heroe-texto">
           <a class="pildora" href="#tienda"><i></i> Nuevo: tu propia tienda en línea <span aria-hidden="true">→</span></a>
-          <h1>Todo tu restaurante, en la pantalla que ya tienes. <em>Y en tu bolsillo.</em></h1>
-          <p class="entrada">Mesas, pedidos, cocina, caja e inventario en tu computadora con Windows o en tablets y teléfonos Android. Funciona aunque se caiga el internet, trae un panel de administración completo y <strong>una tienda en línea con tu carta</strong> para que tus clientes te pidan directo, sin apps de reparto en medio.</p>
+          <h1>Tu restaurante, vendiendo directo. <em>Sin regalarle comisiones a las apps.</em></h1>
+          <p class="entrada">Punto de venta, cocina, caja e inventario en tu computadora con Windows o en tablets y teléfonos Android, que <strong>no se detiene aunque se caiga el internet</strong>. Y tu propia <strong>tienda en línea</strong> para que tus clientes te pidan directo a ti.</p>
+          <ul class="oferta" aria-label="La oferta">
+            <li>🎁 <b>Primer mes gratis</b></li>
+            <li>✋ <b>Sin plazo forzoso</b></li>
+            <li>💬 <b>Precio a la medida</b> de tu negocio</li>
+          </ul>
           <div class="acciones">
-            <a class="boton principal grande" href="#contacto">Pide una demostración</a>
-            <a class="boton secundario grande" href="#prueba">Pruébalo ahora, sin registro ↓</a>
-            <a class="boton fantasma grande" href="/demo">Demo del salón</a>
+            <a class="boton whatsapp grande" data-wa="general" href="https://wa.me/526184458972?text=Hola%2C%20vi%20RestIA%20en%20restia.download%20y%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">Cotiza por WhatsApp</a>
+            <a class="boton secundario grande" href="#prueba">Pruébalo ahora ↓</a>
           </div>
+          <p class="ya-usan">Ya venden con RestIA: <a href="#clientes">Maré MX</a> · <a href="#clientes">Verde Café</a></p>
           <ul class="sellos" aria-label="Lo esencial">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Funciona sin internet</li>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="14" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 18h6" stroke="currentColor" stroke-width="2"/><rect x="17" y="8" width="5" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="2"/></svg>Windows y Android</li>
@@ -105,7 +112,22 @@
         <div class="encabezado-seccion centro">
           <span class="etiqueta">Pruébalo aquí mismo · 1 minuto</span>
           <h2>Pide como tu cliente. Mira cómo llega a tu restaurante.</h2>
-          <p class="subtitulo">A la izquierda, la tienda en línea en el celular de tu cliente. A la derecha, la tablet de tu caja. Arma un pedido y síguelo hasta que esté listo.</p>
+          <p class="subtitulo">Elige tu tipo de negocio. En el celular, tu tienda en línea como la ve tu cliente; en la tablet, tu caja. Arma un pedido y síguelo hasta que esté listo.</p>
+        </div>
+
+        <div class="tipo" role="radiogroup" aria-label="¿Qué tipo de negocio tienes?">
+          <p class="tipo-pregunta">¿Qué tipo de negocio tienes?</p>
+          <div class="tipo-opciones">
+            <button type="button" class="tipo-opcion" role="radio" aria-checked="true" data-tipo="cafeteria"><span aria-hidden="true">☕</span>Cafetería</button>
+            <button type="button" class="tipo-opcion" role="radio" aria-checked="false" data-tipo="taqueria"><span aria-hidden="true">🌮</span>Taquería</button>
+            <button type="button" class="tipo-opcion" role="radio" aria-checked="false" data-tipo="restaurante"><span aria-hidden="true">🍽️</span>Restaurante</button>
+            <button type="button" class="tipo-opcion" role="radio" aria-checked="false" data-tipo="darkkitchen"><span aria-hidden="true">🛵</span>Dark kitchen</button>
+          </div>
+          <ul class="tipo-beneficios" aria-live="polite">
+            <li>Cobra al pedir y la barra prepara: <b>modo cafetería</b>.</li>
+            <li>Tamaños, leches y extras con un toque.</li>
+            <li>Sellos de cliente frecuente: <b>el décimo café, gratis</b>.</li>
+          </ul>
         </div>
 
         <ol class="prueba-pasos" aria-label="Pasos de la prueba">
@@ -203,13 +225,48 @@
           <h3>🎉 ¡Así de fácil! Ese pedido entró sin una llamada y sin apps de reparto en medio.</h3>
           <p>Imagínalo con tu carta, tus fotos y tu enlace en Instagram, Google y tu WhatsApp.</p>
           <div class="acciones centro">
-            <a class="boton principal grande" href="mailto:restiasoft@gmail.com?subject=Quiero%20mi%20tienda%20en%20l%C3%ADnea%20con%20RestIA">La quiero para mi restaurante</a>
+            <a class="boton whatsapp grande" data-wa="prueba" href="https://wa.me/526184458972?text=Hola%2C%20prob%C3%A9%20la%20demo%20de%20la%20tienda%20en%20l%C3%ADnea%20de%20RestIA%20y%20la%20quiero%20para%20mi%20negocio." target="_blank" rel="noopener">La quiero: primer mes gratis</a>
             <a class="boton secundario grande" href="/demo">Probar el salón y la caja</a>
             <a class="boton secundario grande" href="#tienda-real">Ahora pide en una tienda real ↓</a>
             <button type="button" class="boton secundario grande prueba-repetir">Repetir</button>
           </div>
         </div>
         <p class="prueba-aviso">Es una simulación con datos de ejemplo: no se envía ningún pedido. ¿Prefieres el bot? <a href="https://wa.me/5215644456060?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20prueba" target="_blank" rel="noopener noreferrer">Pide de prueba por WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <!-- ── Calculadora de comisiones (inicio.js) ──────────────────────── -->
+    <section id="calculadora" class="oscura">
+      <div class="contenedor">
+        <div class="encabezado-seccion centro">
+          <span class="etiqueta">Haz cuentas</span>
+          <h2>¿Cuánto les estás regalando a las apps de reparto?</h2>
+          <p class="subtitulo">Mueve los controles con los números de tu negocio. Muchas apps cobran entre 20% y 30% por pedido: revisa tu estado de cuenta.</p>
+        </div>
+        <div class="calc">
+          <div class="calc-controles">
+            <label class="calc-campo">
+              <span>Lo que vendes al mes por apps de reparto <output id="calc-ventas-txt">$40,000</output></span>
+              <input id="calc-ventas" type="range" min="5000" max="300000" step="5000" value="40000">
+            </label>
+            <label class="calc-campo">
+              <span>Comisión que te cobran <output id="calc-comision-txt">25%</output></span>
+              <input id="calc-comision" type="range" min="10" max="35" step="1" value="25">
+            </label>
+            <label class="calc-campo">
+              <span>Pedidos que podrías pasar a tu propia tienda <output id="calc-parte-txt">30%</output></span>
+              <input id="calc-parte" type="range" min="10" max="100" step="5" value="30">
+            </label>
+            <p class="calc-nota">Tus clientes frecuentes ya te conocen: con tu enlace y tu QR te pueden pedir directo. En tu tienda no hay comisión de app de reparto; si cobras en línea, solo la de Mercado Pago.</p>
+          </div>
+          <div class="calc-resultado" aria-live="polite">
+            <p class="calc-hoy">Hoy pagas en comisiones <b id="calc-hoy">$10,000</b> al mes</p>
+            <p class="calc-gran">Podrías recuperar<br><b id="calc-mes">$3,000</b> <span>al mes</span></p>
+            <p class="calc-anio">Son <b id="calc-anio">$36,000</b> al año que se quedan en tu negocio.</p>
+            <a class="boton whatsapp grande" data-wa="calculadora" href="https://wa.me/526184458972?text=Hola%2C%20hice%20la%20calculadora%20de%20RestIA%20y%20quiero%20mi%20tienda%20en%20l%C3%ADnea." target="_blank" rel="noopener">Quiero recuperarlo: cotiza por WhatsApp</a>
+            <p class="calc-oferta">🎁 Primer mes gratis · Sin plazo forzoso</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -220,12 +277,6 @@
           <span class="etiqueta">Tienda en línea</span>
           <h2>Cada restaurante, con su propia tienda en línea</h2>
           <p class="subtitulo">Tu carta como una app de pedidos, en tu propio enlace. Tus clientes te piden directo desde el celular, sin descargar nada, y el pedido entra a la misma caja que usas en el salón.</p>
-          <div class="tienda-enlace">
-            <label for="tienda-nombre">Escribe el nombre de tu restaurante</label>
-            <input id="tienda-nombre" type="text" maxlength="40" placeholder="Ej. Tacos Don Pepe" autocomplete="off">
-            <p class="tienda-url">Tu enlace: <b>restia.download/tienda/<span id="tienda-slug">tu-restaurante</span></b></p>
-            <p class="tienda-compartir">Ponlo en tu Instagram, tu ficha de Google, tu WhatsApp y en un QR en la mesa o en el mostrador.</p>
-          </div>
         </div>
         <ul class="lista-check">
           <li><strong>Sin descargar nada:</strong> se abre en el navegador del celular, como una app.</li>
@@ -240,6 +291,35 @@
         </ul>
       </div>
       <div class="contenedor">
+        <!-- Arma tu tienda: vista previa local (inicio.js) -->
+        <div class="armar" id="armar">
+          <div class="armar-form">
+            <h3>Arma tu tienda en 30 segundos</h3>
+            <p>Escribe el nombre de tu negocio y tres platillos. Así la verían tus clientes.</p>
+            <label class="armar-campo">Nombre de tu negocio
+              <input id="tienda-nombre" type="text" maxlength="40" placeholder="Ej. Tacos Don Pepe" autocomplete="off">
+            </label>
+            <div class="armar-platillos">
+              <span class="armar-titulo">Tus platillos y su precio</span>
+              <div class="armar-fila"><input type="text" maxlength="40" placeholder="Taco al pastor" aria-label="Platillo 1" data-armar-nombre><input type="number" min="0" max="99999" inputmode="numeric" placeholder="18" aria-label="Precio del platillo 1" data-armar-precio></div>
+              <div class="armar-fila"><input type="text" maxlength="40" placeholder="Gringa" aria-label="Platillo 2" data-armar-nombre><input type="number" min="0" max="99999" inputmode="numeric" placeholder="45" aria-label="Precio del platillo 2" data-armar-precio></div>
+              <div class="armar-fila"><input type="text" maxlength="40" placeholder="Agua de horchata" aria-label="Platillo 3" data-armar-nombre><input type="number" min="0" max="99999" inputmode="numeric" placeholder="30" aria-label="Precio del platillo 3" data-armar-precio></div>
+            </div>
+            <p class="tienda-url">Tu enlace: <b>restia.download/tienda/<span id="tienda-slug">tu-restaurante</span></b></p>
+            <p class="tienda-compartir">Ponlo en tu Instagram, tu ficha de Google, tu WhatsApp y en un QR en la mesa o el mostrador.</p>
+            <a class="boton whatsapp grande" data-wa="tienda" href="https://wa.me/526184458972?text=Hola%2C%20quiero%20mi%20tienda%20en%20l%C3%ADnea%20con%20RestIA." target="_blank" rel="noopener">Quiero esta tienda</a>
+          </div>
+          <div class="armar-cel" aria-label="Vista previa de tu tienda">
+            <div class="prueba-cel-barra"><span>9:41</span><span>restia.download/tienda/<b class="armar-slug">tu-restaurante</b></span></div>
+            <div class="prueba-tienda-cab">
+              <strong class="armar-nombre">Tu restaurante</strong>
+              <span class="prueba-abierto">● Abierto · pide para recoger</span>
+            </div>
+            <ul class="armar-lista"></ul>
+            <div class="armar-boton-falso" aria-hidden="true">Ver mi pedido</div>
+          </div>
+        </div>
+
         <p class="acciones centro"><a class="boton principal grande" href="#tienda-real">Ver una tienda real en vivo ↓</a> <a class="boton secundario grande" href="#prueba">Probar la simulación</a> <a class="boton secundario grande" href="/guias#guia-tienda">Cómo se enciende</a></p>
 
         <!-- Tienda real en vivo: lee la carta pública de restia-prueba (inicio.js) -->
@@ -278,6 +358,34 @@
               <p class="vivo-pie"><span class="vivo-cuenta">0</span> platillos · se actualiza sola</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Clientes ──────────────────────────────────────────────────── -->
+    <section id="clientes">
+      <div class="contenedor">
+        <div class="encabezado-seccion centro">
+          <span class="etiqueta">Clientes</span>
+          <h2>Ya venden con RestIA</h2>
+          <p class="subtitulo">Negocios reales que ya toman pedidos, cobran y cierran caja con RestIA.</p>
+        </div>
+        <div class="clientes">
+          <a class="cliente" href="https://www.instagram.com/mare___mx/" target="_blank" rel="noopener">
+            <span class="cliente-logo" aria-hidden="true">M</span>
+            <span class="cliente-texto"><b>Maré MX</b><span>Café</span></span>
+            <span class="cliente-ig">Ver en Instagram ↗</span>
+          </a>
+          <a class="cliente" href="https://www.instagram.com/verdemx_/" target="_blank" rel="noopener">
+            <span class="cliente-logo verde" aria-hidden="true">V</span>
+            <span class="cliente-texto"><b>Verde Café</b><span>Café</span></span>
+            <span class="cliente-ig">Ver en Instagram ↗</span>
+          </a>
+          <a class="cliente cliente-tu" data-wa="siguiente" href="https://wa.me/526184458972?text=Hola%2C%20quiero%20que%20mi%20negocio%20sea%20el%20siguiente%20en%20usar%20RestIA." target="_blank" rel="noopener">
+            <span class="cliente-logo tu" aria-hidden="true">+</span>
+            <span class="cliente-texto"><b>Tu negocio</b><span>Primer mes gratis</span></span>
+            <span class="cliente-ig">Quiero ser el siguiente ↗</span>
+          </a>
         </div>
       </div>
     </section>
@@ -654,21 +762,67 @@
       </div>
     </section>
 
+    <!-- ── Dudas antes de decidir ─────────────────────────────────────── -->
+    <section id="dudas" class="alterna">
+      <div class="contenedor">
+        <div class="encabezado-seccion centro">
+          <span class="etiqueta">Antes de decidir</span>
+          <h2>Lo que todos nos preguntan</h2>
+        </div>
+        <div class="dudas">
+          <details class="duda" open>
+            <summary>¿Cuánto cuesta?</summary>
+            <p>Te cotizamos a la medida: según el tamaño de tu negocio, tus equipos y lo que necesitas (por ejemplo, la IA). <strong>El primer mes es gratis</strong> y no hay plazo forzoso.</p>
+          </details>
+          <details class="duda">
+            <summary>¿Me amarro a un contrato?</summary>
+            <p>No. <strong>Sin plazo forzoso</strong>: si RestIA no te sirve, lo dejas cuando quieras.</p>
+          </details>
+          <details class="duda">
+            <summary>¿Tengo que comprar equipo?</summary>
+            <p>Funciona en la computadora con Windows o en las tablets y teléfonos Android que ya tienes. Si te falta algo, te decimos qué te conviene, incluida la impresora.</p>
+          </details>
+          <details class="duda">
+            <summary>¿Y si se cae el internet?</summary>
+            <p>Sigues tomando pedidos, cobrando e imprimiendo: todo vive en tu restaurante. La tienda en línea y WhatsApp sí necesitan internet y vuelven solos al reconectarse.</p>
+          </details>
+          <details class="duda">
+            <summary>¿Es difícil de usar para mi equipo?</summary>
+            <p>Botones grandes y cada empleado ve solo lo suyo con su PIN. Además tienes <a href="/guias">guías paso a paso</a> que marcan tu avance.</p>
+          </details>
+          <details class="duda">
+            <summary>¿Mis clientes tienen que descargar algo?</summary>
+            <p>No. Tu tienda se abre en el navegador del celular desde tu enlace o tu QR, como una app.</p>
+          </details>
+        </div>
+        <p class="acciones centro"><a class="boton secundario grande" href="/preguntas">Más preguntas frecuentes</a></p>
+      </div>
+    </section>
+
     <!-- ── Contacto ──────────────────────────────────────────────────── -->
     <section id="contacto">
       <div class="contenedor">
         <div class="llamado">
-          <h2>¿Quieres verlo funcionando en tu restaurante?</h2>
-          <p>Escríbenos y te mostramos RestIA con tu propia carta, y tu tienda en línea armada con tus platillos. Te decimos qué equipo e impresora te conviene y cuánto cuesta para tu negocio.</p>
+          <h2>Pruébalo un mes gratis en tu restaurante</h2>
+          <p>Sin plazo forzoso. Escríbenos por WhatsApp: te armamos RestIA con tu carta, te decimos qué equipo te conviene y te cotizamos a la medida de tu negocio.</p>
           <div class="acciones centro">
-            <a class="boton principal grande" href="mailto:restiasoft@gmail.com?subject=Quiero%20una%20demostraci%C3%B3n%20de%20RestIA">Escríbenos: restiasoft@gmail.com</a>
+            <a class="boton whatsapp grande" data-wa="general" href="https://wa.me/526184458972?text=Hola%2C%20vi%20RestIA%20en%20restia.download%20y%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp: 618 445 8972</a>
+            <a class="boton secundario grande" href="mailto:restiasoft@gmail.com?subject=Quiero%20una%20demostraci%C3%B3n%20de%20RestIA">restiasoft@gmail.com</a>
             <a class="boton secundario grande" href="https://app.restia.download/instalar">Ya tengo licencia: instalar</a>
-            <a class="boton secundario grande" href="/preguntas">Preguntas frecuentes</a>
           </div>
         </div>
       </div>
     </section>
   </main>
+
+  <a class="wa-flotante" data-wa="general" href="https://wa.me/526184458972?text=Hola%2C%20vi%20RestIA%20en%20restia.download%20y%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener" aria-label="Cotiza por WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span>Cotiza por WhatsApp</span>
+  </a>
+  <nav class="barra-movil" aria-label="Acciones rápidas">
+    <a href="#prueba">Pruébalo</a>
+    <a class="wa" data-wa="general" href="https://wa.me/526184458972?text=Hola%2C%20vi%20RestIA%20en%20restia.download%20y%20quiero%20una%20cotizaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">WhatsApp · mes gratis</a>
+  </nav>
 
   <footer>
     <div class="contenedor">
