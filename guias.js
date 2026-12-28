@@ -103,7 +103,10 @@
   // Abrir el tutorial al que apunta la dirección (#guia-…).
   if (location.hash) {
     var objetivo = document.getElementById(location.hash.slice(1));
-    if (objetivo && objetivo.tagName === "DETAILS") objetivo.open = true;
+    if (objetivo && objetivo.tagName === "DETAILS") {
+      objetivo.open = true;
+      objetivo.scrollIntoView();
+    }
   }
 
   pintar();

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RestIA · Punto de venta para restaurantes en Windows y Android</title>
-  <meta name="description" content="Mesas, pedidos, cocina, caja, inventario y un panel de administración completo en tu computadora con Windows o en tablets y teléfonos Android, aunque se caiga el internet. Y tu negocio en vivo desde el celular.">
+  <meta name="description" content="Punto de venta con tienda en línea propia para tu restaurante. Mesas, pedidos, cocina, caja, inventario y un panel de administración completo en tu computadora con Windows o en tablets y teléfonos Android, aunque se caiga el internet. Y tu negocio en vivo desde el celular.">
   <meta name="theme-color" content="#0b1120">
   <meta property="og:title" content="RestIA · Tu restaurante, desde donde estés">
   <meta property="og:description" content="Punto de venta para Windows y Android: mesas, cocina, caja, inventario, reportes y panel de administración.">
@@ -14,7 +14,8 @@
   <link rel="icon" href="/img/logo-restia-64.png" sizes="64x64" type="image/png">
   <link rel="apple-touch-icon" href="/img/logo-restia-180.png">
   <link rel="canonical" href="https://restia.download/">
-  <link rel="stylesheet" href="/estilos.css?v=20261224">
+  <link rel="stylesheet" href="/estilos.css?v=20261228">
+  <script src="/inicio.js?v=20261228" defer></script>
 </head>
 <body>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -25,7 +26,7 @@
         RestIA
       </a>
       <nav class="menu" aria-label="Principal">
-        <a href="#la-app">La app</a>
+        <a href="#tienda">Tienda</a>
         <a href="#panel">Administración</a>
         <a href="#funciones">Funciones</a>
         <a href="/recorrido">Recorrido</a>
@@ -43,6 +44,8 @@
         <nav aria-label="Principal (teléfono)">
           <a class="cerrar" href="#cerrar" aria-label="Cerrar menú">Cerrar ✕</a>
           <a href="#dispositivos">Windows y Android</a>
+          <a href="#prueba">Pruébalo aquí</a>
+          <a href="#tienda">Tienda en línea</a>
           <a href="#la-app">La app</a>
           <a href="#panel">Panel de administración</a>
           <a href="#funciones">Funciones</a>
@@ -65,13 +68,13 @@
     <section class="heroe">
       <div class="contenedor">
         <div class="heroe-texto">
-          <span class="pildora"><i></i> Punto de venta para restaurantes</span>
+          <a class="pildora" href="#tienda"><i></i> Nuevo: tu propia tienda en línea <span aria-hidden="true">→</span></a>
           <h1>Todo tu restaurante, en la pantalla que ya tienes. <em>Y en tu bolsillo.</em></h1>
-          <p class="entrada">Mesas, pedidos, cocina, caja e inventario en tu computadora con Windows o en tablets y teléfonos Android. Funciona aunque se caiga el internet, trae un panel de administración completo y te deja ver tu negocio en vivo desde el celular.</p>
+          <p class="entrada">Mesas, pedidos, cocina, caja e inventario en tu computadora con Windows o en tablets y teléfonos Android. Funciona aunque se caiga el internet, trae un panel de administración completo y <strong>una tienda en línea con tu carta</strong> para que tus clientes te pidan directo, sin apps de reparto en medio.</p>
           <div class="acciones">
             <a class="boton principal grande" href="#contacto">Pide una demostración</a>
-            <a class="boton secundario grande" href="/demo">Probar la demo</a>
-            <a class="boton fantasma grande" href="#la-app">Ver la app</a>
+            <a class="boton secundario grande" href="#prueba">Pruébalo ahora, sin registro ↓</a>
+            <a class="boton fantasma grande" href="/demo">Demo del salón</a>
           </div>
           <ul class="sellos" aria-label="Lo esencial">
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M3 3l18 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Funciona sin internet</li>
@@ -93,6 +96,150 @@
           <div class="ficha ficha-a" aria-hidden="true"><b>$1,865</b><span>vendido hoy</span></div>
           <div class="ficha ficha-b" aria-hidden="true"><b>Comanda #14</b><span>enviada a cocina</span></div>
         </div>
+      </div>
+    </section>
+
+    <!-- ── Pruébalo: tienda en línea → tablet (simulación, inicio.js) ── -->
+    <section id="prueba" class="prueba">
+      <div class="contenedor">
+        <div class="encabezado-seccion centro">
+          <span class="etiqueta">Pruébalo aquí mismo · 1 minuto</span>
+          <h2>Pide como tu cliente. Mira cómo llega a tu restaurante.</h2>
+          <p class="subtitulo">A la izquierda, la tienda en línea en el celular de tu cliente. A la derecha, la tablet de tu caja. Arma un pedido y síguelo hasta que esté listo.</p>
+        </div>
+
+        <ol class="prueba-pasos" aria-label="Pasos de la prueba">
+          <li data-paso="1" class="actual"><b>1</b><span>Elige platillos</span></li>
+          <li data-paso="2"><b>2</b><span>Haz el pedido</span></li>
+          <li data-paso="3"><b>3</b><span>Atiéndelo en la tablet</span></li>
+          <li data-paso="4"><b>4</b><span>Avisa que está listo</span></li>
+        </ol>
+
+        <p class="prueba-sinjs">Activa JavaScript para probar la simulación, o mira el <a href="/recorrido">recorrido</a> y la <a href="/documentacion#tienda">documentación de la tienda</a>.</p>
+
+        <div class="prueba-escena" hidden>
+          <!-- Celular del cliente -->
+          <div class="prueba-lado">
+            <p class="prueba-rotulo">📱 Celular de tu cliente</p>
+            <div class="prueba-cel" aria-live="polite">
+              <div class="prueba-cel-barra"><span>9:41</span><span>restia.download/tienda/<b>la-esquina</b></span></div>
+              <div class="prueba-tienda-cab">
+                <strong>Café La Esquina</strong>
+                <span class="prueba-abierto">● Abierto · pide para recoger</span>
+                <span class="prueba-estimado">⏱ Si pides ahora, estaría listo en 10–15 min</span>
+              </div>
+
+              <div class="prueba-vista" data-vista="carta">
+                <div class="prueba-cats" role="tablist" aria-label="Categorías"></div>
+                <ul class="prueba-platillos"></ul>
+                <button type="button" class="prueba-carrito" hidden>
+                  <span class="prueba-carrito-cuenta">0</span> Ver mi pedido <b class="prueba-carrito-total">$0</b>
+                </button>
+              </div>
+
+              <div class="prueba-vista" data-vista="pago" hidden>
+                <button type="button" class="prueba-atras">← Seguir viendo la carta</button>
+                <h3>Tu pedido</h3>
+                <ul class="prueba-lineas"></ul>
+                <p class="prueba-total">Total <b>$0</b></p>
+                <label class="prueba-campo">Tu nombre <input type="text" value="Ana" maxlength="20" autocomplete="off"></label>
+                <fieldset class="prueba-campo">
+                  <legend>¿Cómo pagas?</legend>
+                  <label><input type="radio" name="prueba-pago" value="recoger" checked> Al recoger</label>
+                  <label><input type="radio" name="prueba-pago" value="linea"> En línea con Mercado Pago</label>
+                </fieldset>
+                <p class="prueba-nota">Tu cliente confirma su WhatsApp con un código la primera vez: adiós a los pedidos falsos.</p>
+                <button type="button" class="boton principal prueba-pedir">Hacer pedido</button>
+              </div>
+
+              <div class="prueba-vista" data-vista="seguimiento" hidden>
+                <p class="prueba-folio">Pedido <b>W-27</b></p>
+                <ol class="prueba-linea-tiempo">
+                  <li data-etapa="recibido">Recibido</li>
+                  <li data-etapa="preparando">En preparación</li>
+                  <li data-etapa="listo">¡Listo para recoger!</li>
+                </ol>
+                <p class="prueba-espera">Esperando a que el restaurante lo atienda…</p>
+                <div class="prueba-wa" hidden>
+                  <span class="prueba-wa-de">WhatsApp · Café La Esquina</span>
+                  <p></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prueba-flujo" aria-hidden="true"><span></span></div>
+
+          <!-- Tablet del restaurante -->
+          <div class="prueba-lado prueba-lado-tab">
+            <p class="prueba-rotulo">🧾 Tablet de tu caja</p>
+            <div class="prueba-tab">
+              <div class="prueba-tab-barra">
+                <span><b>RestIA</b> · Caja</span>
+                <span class="prueba-vendido">Vendido hoy <b>$1,865</b></span>
+              </div>
+              <div class="prueba-tab-cuerpo">
+                <p class="prueba-tab-vacio">Tienda abierta. Esperando pedidos en línea…</p>
+                <div class="prueba-alarma" hidden role="alert">
+                  <p class="prueba-alarma-titulo">🔔 Pedido nuevo de la tienda en línea</p>
+                  <p class="prueba-alarma-quien"></p>
+                  <ul class="prueba-alarma-lineas"></ul>
+                  <button type="button" class="boton principal prueba-atender">Atender</button>
+                  <p class="prueba-pista">👆 Suena hasta que alguien lo atiende. Tócalo como lo haría tu cajero.</p>
+                </div>
+                <div class="prueba-cocina" hidden>
+                  <p class="prueba-cocina-titulo">👩‍🍳 En cocina · <span class="prueba-reloj">0:00</span></p>
+                  <ul class="prueba-cocina-lineas"></ul>
+                  <button type="button" class="boton principal prueba-listo">Marcar listo</button>
+                  <p class="prueba-pista">👆 Al marcarlo listo, a tu cliente le llega un WhatsApp.</p>
+                </div>
+                <p class="prueba-hecho" hidden>✅ Listo · cliente avisado por WhatsApp. Entró a la caja, la cocina, el inventario y los reportes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="prueba-fin" hidden>
+          <h3>🎉 ¡Así de fácil! Ese pedido entró sin una llamada y sin apps de reparto en medio.</h3>
+          <p>Imagínalo con tu carta, tus fotos y tu enlace en Instagram, Google y tu WhatsApp.</p>
+          <div class="acciones centro">
+            <a class="boton principal grande" href="mailto:restiasoft@gmail.com?subject=Quiero%20mi%20tienda%20en%20l%C3%ADnea%20con%20RestIA">La quiero para mi restaurante</a>
+            <a class="boton secundario grande" href="/demo">Probar el salón y la caja</a>
+            <button type="button" class="boton secundario grande prueba-repetir">Repetir</button>
+          </div>
+        </div>
+        <p class="prueba-aviso">Es una simulación con datos de ejemplo: no se envía ningún pedido. ¿Prefieres el bot? <a href="https://wa.me/5215644456060?text=Hola%2C%20quiero%20hacer%20un%20pedido%20de%20prueba" target="_blank" rel="noopener noreferrer">Pide de prueba por WhatsApp</a>.</p>
+      </div>
+    </section>
+
+    <!-- ── Tienda en línea ───────────────────────────────────────────── -->
+    <section id="tienda" class="alterna">
+      <div class="contenedor dos tienda-bloque">
+        <div>
+          <span class="etiqueta">Tienda en línea</span>
+          <h2>Cada restaurante, con su propia tienda en línea</h2>
+          <p class="subtitulo">Tu carta como una app de pedidos, en tu propio enlace. Tus clientes te piden directo desde el celular, sin descargar nada, y el pedido entra a la misma caja que usas en el salón.</p>
+          <div class="tienda-enlace">
+            <label for="tienda-nombre">Escribe el nombre de tu restaurante</label>
+            <input id="tienda-nombre" type="text" maxlength="40" placeholder="Ej. Tacos Don Pepe" autocomplete="off">
+            <p class="tienda-url">Tu enlace: <b>restia.download/tienda/<span id="tienda-slug">tu-restaurante</span></b></p>
+            <p class="tienda-compartir">Ponlo en tu Instagram, tu ficha de Google, tu WhatsApp y en un QR en la mesa o en el mostrador.</p>
+          </div>
+        </div>
+        <ul class="lista-check">
+          <li><strong>Sin descargar nada:</strong> se abre en el navegador del celular, como una app.</li>
+          <li>Tu carta con <strong>fotos, buscador, recomendados y favoritos</strong>, siempre al día con la de tu tablet.</li>
+          <li><strong>Para recoger:</strong> el cliente ve en cuánto tiempo estará listo y paga al recoger o <strong>en línea con Mercado Pago</strong>.</li>
+          <li>Confirma su WhatsApp con un código: <strong>adiós a los pedidos falsos</strong>.</li>
+          <li><strong>Mi cuenta y Mis pedidos:</strong> sigue su pedido en vivo y le llega un WhatsApp cuando está listo.</li>
+          <li>¿Varias sucursales? El cliente elige a cuál le pide.</li>
+          <li>Cada pedido <strong>suena en la tablet</strong> hasta que alguien lo atiende.</li>
+          <li>Si tu tablet está apagada, la tienda aparece cerrada: <strong>nunca recibes un pedido que nadie vea</strong>.</li>
+          <li>Entra a la caja, la cocina, el inventario y los reportes, igual que un pedido del salón.</li>
+        </ul>
+      </div>
+      <div class="contenedor">
+        <p class="acciones centro"><a class="boton principal grande" href="#prueba">Pruébala ahora</a> <a class="boton secundario grande" href="/guias#guia-tienda">Cómo se enciende</a></p>
       </div>
     </section>
 
@@ -376,7 +523,7 @@
           <article class="tarjeta">
             <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l1.5-5h15L21 9M3 9h18v11H3zM9 20v-6h6v6"/></svg></div>
             <h3>Tienda en línea</h3>
-            <p>Tu carta como app de pedidos, con fotos, buscador, cuenta del cliente y cobro con Mercado Pago. Cada pedido suena en la tablet hasta que alguien lo atiende.</p>
+            <p>Tu carta como app de pedidos, con fotos, buscador, cuenta del cliente y cobro con Mercado Pago. Cada pedido suena en la tablet hasta que alguien lo atiende. <a href="#prueba">Pruébala arriba</a>.</p>
           </article>
         </div>
         <p class="llamado-guias">¿Ya eres cliente? Sigue las <a href="/guias">guías paso a paso</a>: de la instalación al cliente que regresa, marcando tu avance.</p>
@@ -473,7 +620,7 @@
       <div class="contenedor">
         <div class="llamado">
           <h2>¿Quieres verlo funcionando en tu restaurante?</h2>
-          <p>Escríbenos y te mostramos RestIA con tu propia carta. Te decimos qué equipo e impresora te conviene y cuánto cuesta para tu negocio.</p>
+          <p>Escríbenos y te mostramos RestIA con tu propia carta, y tu tienda en línea armada con tus platillos. Te decimos qué equipo e impresora te conviene y cuánto cuesta para tu negocio.</p>
           <div class="acciones centro">
             <a class="boton principal grande" href="mailto:restiasoft@gmail.com?subject=Quiero%20una%20demostraci%C3%B3n%20de%20RestIA">Escríbenos: restiasoft@gmail.com</a>
             <a class="boton secundario grande" href="https://app.restia.download/instalar">Ya tengo licencia: instalar</a>
